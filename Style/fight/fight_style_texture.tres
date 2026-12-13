@@ -1,0 +1,8 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://b06umcj3uiuvf"]
+
+[ext_resource type="Texture2D" uid="uid://dpctkxqskocfo" path="res://Sprites/ui/hp-empty.png" id="1_hc2pl"]
+
+[resource]
+content_margin_top = 28.0
+texture = ExtResource("1_hc2pl")
+modulate_color = Color(1, 1, 1, 0.41960785)

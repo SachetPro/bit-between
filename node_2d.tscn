@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cl13f2xrmcipl"]
+
+[ext_resource type="Script" uid="uid://cuv5jsdoav4p5" path="res://node_2d.gd" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://dpctkxqskocfo" path="res://Sprites/ui/hp-empty.png" id="2_d21ai"]
+[ext_resource type="Texture2D" uid="uid://tpfxyt4q3oa7" path="res://Sprites/ui/hp-full.png" id="3_rj586"]
+[ext_resource type="Texture2D" uid="uid://bxyxa34so388w" path="res://Sprites/ui/rp-empty.png" id="4_4d7sh"]
+[ext_resource type="Texture2D" uid="uid://js8wtykt7sxf" path="res://Sprites/ui/hp-dam.png" id="4_ir8iy"]
+[ext_resource type="Texture2D" uid="uid://t773khtsbcc8" path="res://Sprites/ui/rp-full.png" id="5_ir8iy"]
+[ext_resource type="Texture2D" uid="uid://plv8b03rt16s" path="res://Sprites/ui/pw-empty.png" id="6_hqns4"]
+[ext_resource type="Texture2D" uid="uid://uqaj0m8nwf0e" path="res://Sprites/ui/rp-dam.png" id="7_hqns4"]
+[ext_resource type="Texture2D" uid="uid://d3i5ww3s7bi7o" path="res://Sprites/ui/pw-full.png" id="7_x0ka3"]
+[ext_resource type="Texture2D" uid="uid://btv23or77ohi5" path="res://Sprites/ui/pw-dam.png" id="10_x0ka3"]
+
+[node name="Node2D" type="Node2D" unique_id=1358863266]
+script = ExtResource("1_wtcfe")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=475261986]
+layer = 3
+offset = Vector2(820, 30)
+scale = Vector2(0.81, 0.81)
+transform = Transform2D(0.81, 0, 0, 0.81, 820, 30)
+
+[node name="Bars" type="Node2D" parent="CanvasLayer" unique_id=716162231]
+visible = false
+
+[node name="HP" type="TextureProgressBar" parent="CanvasLayer/Bars" unique_id=241655664]
+z_index = 1
+offset_left = 50.0
+offset_right = 399.0
+offset_bottom = 65.0
+value = 100.0
+texture_progress = ExtResource("3_rj586")
+
+[node name="HP_under" type="TextureProgressBar" parent="CanvasLayer/Bars/HP" unique_id=164183332]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.1
+value = 100.0
+texture_under = ExtResource("2_d21ai")
+texture_progress = ExtResource("4_ir8iy")
+
+[node name="RP" type="TextureProgressBar" parent="CanvasLayer/Bars" unique_id=21331326]
+z_index = 1
+offset_left = 25.0
+offset_top = 40.0
+offset_right = 374.0
+offset_bottom = 109.0
+value = 50.0
+texture_progress = ExtResource("5_ir8iy")
+
+[node name="RP_under" type="TextureProgressBar" parent="CanvasLayer/Bars/RP" unique_id=1402768438]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.1
+value = 50.0
+texture_under = ExtResource("4_4d7sh")
+texture_progress = ExtResource("7_hqns4")
+
+[node name="PW" type="TextureProgressBar" parent="CanvasLayer/Bars" unique_id=1937741558]
+z_index = 1
+offset_top = 90.0
+offset_right = 349.0
+offset_bottom = 149.0
+value = 10.0
+texture_progress = ExtResource("7_x0ka3")
+
+[node name="PW_under" type="TextureProgressBar" parent="CanvasLayer/Bars/PW" unique_id=2058775501]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.1
+value = 10.0
+texture_under = ExtResource("6_hqns4")
+texture_progress = ExtResource("10_x0ka3")

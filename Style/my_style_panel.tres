@@ -1,0 +1,15 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://du5qdwvn4rupn"]
+
+[ext_resource type="Texture2D" uid="uid://b233t2v5jq4dg" path="res://Sprites/ui/txbx.png" id="1_20r6o"]
+
+[resource]
+content_margin_top = 30.0
+content_margin_bottom = 22.0
+texture = ExtResource("1_20r6o")
+expand_margin_left = 140.0
+expand_margin_top = 40.0
+expand_margin_right = 140.0
+expand_margin_bottom = 10.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(1, 1, 1, 0.6627451)

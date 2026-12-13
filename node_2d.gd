@@ -1,0 +1,44 @@
+extends Node2D
+
+@onready var hp = $CanvasLayer/Bars/HP
+@onready var rp = $CanvasLayer/Bars/RP
+@onready var pw = $CanvasLayer/Bars/PW
+@onready var bars = $CanvasLayer/Bars
+@onready var hp_dam = $CanvasLayer/Bars/HP/HP_under
+@onready var rp_dam = $CanvasLayer/Bars/RP/RP_under
+@onready var pw_dam = $CanvasLayer/Bars/PW/PW_under
+
+var hps = 100
+var rps = 50
+var pws = 10
+
+func _ready():
+	if hps == 100:
+		get_tree().change_scene_to_file("res://sylvegame.tscn")
+	else:
+		Dialogic.start("day1")
+		Dialogic.signal_event.connect(_on_dialogic_signal)
+
+
+func _on_dialogic_signal(argument:String):
+	if argument == "fight_s":
+		bars.visible = true
+	elif argument == "fight_e":
+		bars.visible = false
+
+func _process(_delta: float) -> void:
+	hp.value = Dialogic.VAR.player_info.hp
+	rp.value = Dialogic.VAR.player_info.rp
+	pw.value = Dialogic.VAR.player_info.pw
+	if hps != Dialogic.VAR.player_info.hp:
+		await get_tree().create_timer(0.5).timeout
+		hp_dam.value = Dialogic.VAR.player_info.hp
+		hps = Dialogic.VAR.player_info.hp
+	elif rps != Dialogic.VAR.player_info.rp:
+		await get_tree().create_timer(0.5).timeout
+		rp_dam.value = Dialogic.VAR.player_info.rp
+		rps = Dialogic.VAR.player_info.rp
+	elif pws != Dialogic.VAR.player_info.pw:
+		await get_tree().create_timer(0.5).timeout
+		pw_dam.value = Dialogic.VAR.player_info.pw
+		pws = Dialogic.VAR.player_info.pw

@@ -1,0 +1,6 @@
+[signal arg="fight_e"]
+[style name="custom_style"]
+[background arg="res://Sprites/bg/hall-fight.png" fade="0.0"]
+join Kexin (idle) center
+holy shit
+Kexin: ???

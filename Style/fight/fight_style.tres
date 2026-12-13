@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="DialogicStyle" format=3 uid="uid://dxy1yr1om75gm"]
+
+[ext_resource type="PackedScene" uid="uid://cqpb3ie51rwl5" path="res://addons/dialogic/Modules/DefaultLayoutParts/Base_Default/default_layout_base.tscn" id="1_d4fgf"]
+[ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="2_77jy2"]
+[ext_resource type="PackedScene" uid="uid://c1k5m0w3r40xf" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_FullBackground/full_background_layer.tscn" id="3_pcfgs"]
+[ext_resource type="PackedScene" uid="uid://cy1y14inwkplb" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Portraits/vn_portrait_layer.tscn" id="4_evimb"]
+[ext_resource type="PackedScene" uid="uid://cn674foxwedqu" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="5_pbdvs"]
+[ext_resource type="PackedScene" uid="uid://cm8lia3nk5dpv" path="res://Style/fight/VisualNovelTextbox/custom_visual_novel_textbox.tscn" id="6_d4fgf"]
+[ext_resource type="PackedScene" uid="uid://dsbwnp5hegnu3" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Glossary/glossary_popup_layer.tscn" id="7_5u03t"]
+[ext_resource type="PackedScene" uid="uid://dhk6j6eb6e3q" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Choices/vn_choice_layer.tscn" id="8_omfgx"]
+[ext_resource type="PackedScene" uid="uid://cvgf4c6gg0tsy" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_TextInput/text_input_layer.tscn" id="9_mjgqk"]
+[ext_resource type="PackedScene" uid="uid://lx24i8fl6uo" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/history_layer.tscn" id="10_wlpn2"]
+[ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="11_5enwl"]
+[ext_resource type="PackedScene" uid="uid://c37xo0ty8vcjn" path="res://addons/dialogic_additions/TimedChoice/timed_choice_layer.tscn" id="11_77jy2"]
+
+[sub_resource type="Resource" id="Resource_52xh6"]
+script = ExtResource("2_77jy2")
+scene = ExtResource("1_d4fgf")
+
+[sub_resource type="Resource" id="Resource_81xbm"]
+script = ExtResource("2_77jy2")
+scene = ExtResource("3_pcfgs")
+
+[sub_resource type="Resource" id="Resource_lnufc"]
+script = ExtResource("2_77jy2")
+scene = ExtResource("4_evimb")
+
+[sub_resource type="Resource" id="Resource_by8gx"]
+script = ExtResource("2_77jy2")
+scene = ExtResource("5_pbdvs")
+
+[sub_resource type="Resource" id="Resource_s1cbl"]
+script = ExtResource("2_77jy2")
+scene = ExtResource("6_d4fgf")
+overrides = {
+"autoadvance_progressbar": "false",
+"bold_font": "\"res://Style/Font/Redaction_50/Redaction50-Bold.ttf\"",
+"box_panel": "\"res://Style/fight/fight_style_texture.tres\"",
+"box_size": "Vector2(550, 80)",
+"italics_font": "\"res://Style/Font/Redaction_50/Redaction50-Italic.ttf\"",
+"next_indicator_show_on_questions": "false",
+"next_indicator_texture": "\"res://Sprites/ui/indicator2.png\"",
+"normal_font": "\"res://Style/Font/Redaction_50/Redaction50-Regular.ttf\"",
+"text_alignment": "1",
+"text_custom_color": "Color(0.93125, 0.90796876, 0.90796876, 1)",
+"text_size": "22.0",
+"text_use_global_color": "false",
+"text_use_global_font": "false",
+"text_use_global_size": "false"
+}
+
+[sub_resource type="Resource" id="Resource_rllsi"]
+script = ExtResource("2_77jy2")
+scene = ExtResource("7_5u03t")
+
+[sub_resource type="Resource" id="Resource_kkkon"]
+script = ExtResource("2_77jy2")
+scene = ExtResource("8_omfgx")
+
+[sub_resource type="Resource" id="Resource_4vl21"]
+script = ExtResource("2_77jy2")
+scene = ExtResource("9_mjgqk")
+
+[sub_resource type="Resource" id="Resource_q2j45"]
+script = ExtResource("2_77jy2")
+scene = ExtResource("10_wlpn2")
+
+[sub_resource type="Resource" id="Resource_pcfgs"]
+script = ExtResource("2_77jy2")
+scene = ExtResource("11_77jy2")
+
+[resource]
+script = ExtResource("11_5enwl")
+name = "fight_style"
+layer_list = Array[String](["10", "18", "11", "12", "13", "14", "15", "16", "17"])
+layer_info = {
+"": SubResource("Resource_52xh6"),
+"10": SubResource("Resource_81xbm"),
+"11": SubResource("Resource_lnufc"),
+"12": SubResource("Resource_by8gx"),
+"13": SubResource("Resource_s1cbl"),
+"14": SubResource("Resource_rllsi"),
+"15": SubResource("Resource_kkkon"),
+"16": SubResource("Resource_4vl21"),
+"17": SubResource("Resource_q2j45"),
+"18": SubResource("Resource_pcfgs")
+}
+metadata/_latest_layer = "18"

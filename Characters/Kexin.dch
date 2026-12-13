@@ -1,0 +1,113 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(0.7875684, 0.8611457, 0.878125, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "custom_style",
+"suffix": ""
+},
+&"default_portrait": "idle",
+&"description": "",
+&"display_name": "Kexin",
+&"mirror": false,
+&"nicknames": ["Mechan"],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"announ": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/kexin/kexin-announce.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+},
+"audio": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/kexin/kexin-audio.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+},
+"audiobright": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/kexin/kexin-audio-bright.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+},
+"close": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/kexin/kexin-close.png\""
+},
+"ignore_char_scale": false,
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1.0,
+"scene": ""
+},
+"closebright": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/kexin/kexin-close-bright.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1.0,
+"scene": ""
+},
+"idle": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/kexin/kexin-idle-look.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+},
+"me": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/kexin/kexin-talking.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+},
+"shy": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/kexin/kexin-shy-look.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+},
+"shyaway": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/kexin/kexin-shy-lookaway.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+},
+"wary": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/kexin/kexin-wary.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+}
+},
+&"scale": 1.0
+}

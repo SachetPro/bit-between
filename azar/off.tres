@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DraggableType" format=3 uid="uid://cyr242v1prkxs"]
+
+[ext_resource type="Script" uid="uid://djdmnemxrx7bg" path="res://addons/drag_and_drop/resources/draggable_types/draggable_type.gd" id="1_mwjyn"]
+
+[resource]
+script = ExtResource("1_mwjyn")
+id = "off"

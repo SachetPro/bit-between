@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://d4iysoxy1xwlu"]
+
+[ext_resource type="Texture2D" uid="uid://cdjq4fp8auovf" path="res://Sprites/ui/circle_ahh.png" id="1_58e77"]
+[ext_resource type="Texture2D" uid="uid://co0fx8lwcbkxd" path="res://Sprites/ui/circle.png" id="2_6lmpi"]
+[ext_resource type="Script" uid="uid://dacmgh2hilrpg" path="res://addons/dialogic_additions/TimedChoice/ExampleTimerBarScenes/timed_circlebar.gd" id="2_ibpdl"]
+
+[node name="TimedCirclebar" type="TextureProgressBar" unique_id=1743545061]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -269.0
+offset_top = -267.0
+offset_right = 361.0
+offset_bottom = 354.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.86, 0.86)
+step = 0.01
+fill_mode = 4
+texture_under = ExtResource("1_58e77")
+texture_progress = ExtResource("2_6lmpi")
+tint_under = Color(0, 0, 0, 1)
+script = ExtResource("2_ibpdl")
+
+[node name="Label" type="Label" parent="." unique_id=1254913043]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -204.5
+offset_right = 23.0
+offset_bottom = -149.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+max_lines_visible = 0
+visible_characters = 0
+visible_ratio = 0.0

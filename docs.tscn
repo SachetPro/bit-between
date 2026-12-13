@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://btib4fcxjcs3r"]
+
+[ext_resource type="Script" uid="uid://bioyya6yaa1gh" path="res://docs.gd" id="1_5e50f"]
+[ext_resource type="Texture2D" uid="uid://bkk1xi8asj1jw" path="res://icon.svg" id="2_ctyfi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jq5y3"]
+size = Vector2(129.21329, 127.609726)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orh26"]
+size = Vector2(146.23657, 649.84607)
+
+[node name="docs" type="Node2D" unique_id=2073917983 groups=["item"]]
+scale = Vector2(0.99999994, 1)
+script = ExtResource("1_5e50f")
+
+[node name="NotDoc" type="Sprite2D" parent="." unique_id=622527274]
+visible = false
+position = Vector2(1.1920929e-07, 2)
+scale = Vector2(1.6484375, 2.5625002)
+texture = ExtResource("2_ctyfi")
+
+[node name="NDA" type="Area2D" parent="NotDoc" unique_id=1911103583]
+position = Vector2(0, -0.7804909)
+
+[node name="NDCS" type="CollisionShape2D" parent="NotDoc/NDA" unique_id=1115466813]
+position = Vector2(-5.9604645e-08, 3.5762787e-06)
+shape = SubResource("RectangleShape2D_jq5y3")
+
+[node name="Doc" type="Sprite2D" parent="." unique_id=1677722943]
+visible = false
+modulate = Color(1, 0.31, 0.31, 1)
+position = Vector2(-9.536743e-07, 0.99999994)
+scale = Vector2(1.6562502, 2.609375)
+texture = ExtResource("2_ctyfi")
+
+[node name="DocA" type="Area2D" parent="Doc" unique_id=2042897416]
+position = Vector2(4.7683716e-07, -0.3832333)
+scale = Vector2(0.8773585, 0.19461079)
+
+[node name="DocCS" type="CollisionShape2D" parent="Doc/DocA" unique_id=1944940863]
+position = Vector2(2.3841858e-07, -9.536743e-07)
+shape = SubResource("RectangleShape2D_orh26")
+
+[connection signal="area_entered" from="NotDoc/NDA" to="." method="_on_nda_area_entered"]
+[connection signal="input_event" from="NotDoc/NDA" to="." method="_on_nda_input_event"]
+[connection signal="area_entered" from="Doc/DocA" to="." method="_on_doc_a_area_entered"]
+[connection signal="input_event" from="Doc/DocA" to="." method="_on_doc_a_input_event"]

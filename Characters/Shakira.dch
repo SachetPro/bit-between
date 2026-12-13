@@ -1,0 +1,76 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(1, 1, 1, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "custom_style",
+"suffix": ""
+},
+&"default_portrait": "arms",
+&"description": "",
+&"display_name": "Shakira",
+&"mirror": false,
+&"nicknames": [""],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"arms": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/shakira/s-arms-look.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1.0,
+"scene": ""
+},
+"arms-away": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/shakira/s-arms-lookaway.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1.0,
+"scene": ""
+},
+"idle": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/shakira/s-idle-look.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1.0,
+"scene": ""
+},
+"idle-away": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/shakira/s-idle-lookaway.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1.0,
+"scene": ""
+},
+"stern": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/shakira/s-stern-look.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1.0,
+"scene": ""
+},
+"stern-away": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/shakira/s-stern-lookaway.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1.0,
+"scene": ""
+}
+},
+&"scale": 1.0
+}

@@ -1,0 +1,67 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(1, 1, 1, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "custom_style",
+"suffix": ""
+},
+&"default_portrait": "idle",
+&"description": "",
+&"display_name": "Mrs. Sterling",
+&"mirror": false,
+&"nicknames": ["Sylve"],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"annoyed": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/sylve/s-annoyed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+},
+"flattered": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/sylve/s-flattered.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+},
+"idle": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/sylve/s-idle.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+},
+"interested": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/sylve/s-interested.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+},
+"talking": {
+"export_overrides": {
+"image": "\"res://Sprites/chars/sylve/s-talking.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.9,
+"scene": ""
+}
+},
+&"scale": 1.0
+}

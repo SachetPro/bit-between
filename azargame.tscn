@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dhs20sjvbux4"]
+
+[ext_resource type="Script" uid="uid://2q7dgmtaxq3l" path="res://azargame.gd" id="1_s5xpi"]
+[ext_resource type="PackedScene" uid="uid://dwbe8lew7dtrb" path="res://azar/dropzone.tscn" id="2_mr2ig"]
+[ext_resource type="Texture2D" uid="uid://bkk1xi8asj1jw" path="res://icon.svg" id="2_o81tp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orh26"]
+size = Vector2(129, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mr2ig"]
+size = Vector2(135.61076, 141.10223)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t7qtm"]
+size = Vector2(135.56992, 151.6308)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_o81tp"]
+a = Vector2(64.68817, 278.64618)
+b = Vector2(-64.68817, 278.64618)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f6ffx"]
+size = Vector2(138.4348, 153.59988)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_mr2ig"]
+a = Vector2(-13.913025, 108.30774)
+b = Vector2(116.86957, 108.30774)
+
+[node name="Node2D" type="Node2D" unique_id=1337575995]
+script = ExtResource("1_s5xpi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1236708969]
+
+[node name="Base" type="Sprite2D" parent="CanvasLayer" unique_id=695254419]
+modulate = Color(1, 1, 1, 0.043137256)
+position = Vector2(573.115, 234.985)
+scale = Vector2(6.15, 2.831)
+texture = ExtResource("2_o81tp")
+
+[node name="Base" type="Area2D" parent="CanvasLayer/Base" unique_id=1626794798]
+
+[node name="Fuck" type="CollisionShape2D" parent="CanvasLayer/Base/Base" unique_id=951982038]
+position = Vector2(4.7683716e-07, 2.3841858e-07)
+shape = SubResource("RectangleShape2D_orh26")
+
+[node name="Dropzone" parent="CanvasLayer/Base/Base" unique_id=1716303264 instance=ExtResource("2_mr2ig")]
+
+[node name="Stack" type="Sprite2D" parent="CanvasLayer" unique_id=426912354]
+modulate = Color(0.8957822, 0.6257887, 1, 1)
+position = Vector2(578, 464.49997)
+scale = Vector2(1.4453125, 0.49609396)
+texture = ExtResource("2_o81tp")
+
+[node name="StA" type="Area2D" parent="CanvasLayer/Stack" unique_id=702359668]
+
+[node name="StCS" type="CollisionShape2D" parent="CanvasLayer/Stack/StA" unique_id=1667918760]
+position = Vector2(0.6919861, 1.0079346)
+scale = Vector2(1, 1.0000002)
+shape = SubResource("RectangleShape2D_mr2ig")
+
+[node name="Unofficial" type="Sprite2D" parent="CanvasLayer" unique_id=186690788]
+position = Vector2(337, 461.5)
+scale = Vector2(1.453125, 0.5078125)
+texture = ExtResource("2_o81tp")
+
+[node name="UnA" type="Area2D" parent="CanvasLayer/Unofficial" unique_id=424753870]
+
+[node name="UnCS" type="CollisionShape2D" parent="CanvasLayer/Unofficial/UnA" unique_id=1510924221]
+position = Vector2(-0.3440857, -1.9692383)
+shape = SubResource("RectangleShape2D_t7qtm")
+
+[node name="Dropzone2" parent="CanvasLayer/Unofficial/UnA" unique_id=1969933694 instance=ExtResource("2_mr2ig")]
+position = Vector2(0, -0.98461914)
+scale = Vector2(0.99462366, 0.97692347)
+
+[node name="PLEASE" type="Area2D" parent="CanvasLayer/Unofficial" unique_id=656595447 groups=["un"]]
+
+[node name="FUCK" type="CollisionShape2D" parent="CanvasLayer/Unofficial/PLEASE" unique_id=1135039584]
+position = Vector2(-1.3763441, 36.43077)
+shape = SubResource("SegmentShape2D_o81tp")
+
+[node name="Official" type="Sprite2D" parent="CanvasLayer" unique_id=284993532]
+modulate = Color(1, 0, 0.1333332, 1)
+position = Vector2(806.00006, 465.5)
+scale = Vector2(1.4375, 0.5078125)
+texture = ExtResource("2_o81tp")
+
+[node name="OA" type="Area2D" parent="CanvasLayer/Official" unique_id=1868916568]
+
+[node name="OCS" type="CollisionShape2D" parent="CanvasLayer/Official/OA" unique_id=1730171085]
+position = Vector2(-0.34796143, 0.9845581)
+scale = Vector2(0.99999976, 1)
+shape = SubResource("RectangleShape2D_f6ffx")
+
+[node name="Dropzone" parent="CanvasLayer/Official/OA" unique_id=684059974 instance=ExtResource("2_mr2ig")]
+position = Vector2(-3.451109e-05, 0.98458564)
+scale = Vector2(1.0108695, 1)
+
+[node name="ME" type="Area2D" parent="CanvasLayer/Official" unique_id=233876075 groups=["of"]]
+
+[node name="THERE" type="CollisionShape2D" parent="CanvasLayer/Official/ME" unique_id=2045189541]
+position = Vector2(-52.869606, 188.06154)
+shape = SubResource("SegmentShape2D_mr2ig")
+
+[connection signal="area_entered" from="CanvasLayer/Stack/StA" to="." method="_on_st_a_area_entered"]
+[connection signal="input_event" from="CanvasLayer/Stack/StA" to="." method="_on_st_a_input_event"]
+[connection signal="area_entered" from="CanvasLayer/Unofficial/UnA" to="." method="_on_un_a_area_entered"]
+[connection signal="area_entered" from="CanvasLayer/Official/OA" to="." method="_on_oa_area_entered"]

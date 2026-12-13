@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://bg5uypdr53uso"]
+
+[ext_resource type="Script" uid="uid://v0swj70ymx0u" path="res://shakgame.gd" id="1_x760g"]
+[ext_resource type="Texture2D" uid="uid://bkk1xi8asj1jw" path="res://icon.svg" id="2_l7rv4"]
+
+[node name="Actuators" type="Node2D" unique_id=1762919524]
+script = ExtResource("1_x760g")
+
+[node name="Harmonic drive" type="Node2D" parent="." unique_id=1120798896]
+visible = false
+
+[node name="Flexible circular spline" type="Sprite2D" parent="Harmonic drive" unique_id=1499676173]
+visible = false
+position = Vector2(582, 335.5)
+scale = Vector2(1.859375, 1.9765626)
+texture = ExtResource("2_l7rv4")
+
+[node name="Limit ring" type="Sprite2D" parent="Harmonic drive" unique_id=996170606]
+visible = false
+position = Vector2(583, 335.5)
+scale = Vector2(1.390625, 1.5234375)
+texture = ExtResource("2_l7rv4")
+
+[node name="Flexspline" type="Sprite2D" parent="Harmonic drive" unique_id=370095782]
+visible = false
+position = Vector2(582, 335)
+texture = ExtResource("2_l7rv4")
+
+[node name="Wavegenerator" type="Sprite2D" parent="Harmonic drive" unique_id=409581683]
+visible = false
+position = Vector2(584, 331)
+scale = Vector2(0.765625, 0.765625)
+texture = ExtResource("2_l7rv4")
+
+[node name="Planetary gear" type="Node2D" parent="." unique_id=443222603]
+visible = false
+
+[node name="Internal gear" type="Sprite2D" parent="Planetary gear" unique_id=82687867]
+visible = false
+position = Vector2(579, 316)
+scale = Vector2(1.6328125, 1.6484375)
+texture = ExtResource("2_l7rv4")
+
+[node name="Carrier" type="Sprite2D" parent="Planetary gear" unique_id=1851077150]
+visible = false
+position = Vector2(581, 316)
+scale = Vector2(1.2578125, 1.21875)
+texture = ExtResource("2_l7rv4")
+
+[node name="Sun gear" type="Sprite2D" parent="Planetary gear" unique_id=1391993497]
+visible = false
+position = Vector2(582, 317)
+scale = Vector2(0.609375, 0.625)
+texture = ExtResource("2_l7rv4")
+
+[node name="Planet gL" type="Sprite2D" parent="Planetary gear" unique_id=1855825920]
+visible = false
+position = Vector2(533, 272)
+scale = Vector2(0.44921875, 0.48046866)
+texture = ExtResource("2_l7rv4")
+
+[node name="Planet gR" type="Sprite2D" parent="Planetary gear" unique_id=905401603]
+visible = false
+position = Vector2(633, 272)
+scale = Vector2(0.4296875, 0.4609375)
+texture = ExtResource("2_l7rv4")
+
+[node name="PlanergB" type="Sprite2D" parent="Planetary gear" unique_id=1776960298]
+visible = false
+position = Vector2(581, 368)
+scale = Vector2(0.4453125, 0.4296875)
+texture = ExtResource("2_l7rv4")
+
+[node name="Cycloidal" type="Node2D" parent="." unique_id=76896350]
+visible = false
+
+[node name="Drive" type="Sprite2D" parent="Cycloidal" unique_id=920243678]
+visible = false
+position = Vector2(582, 315)
+scale = Vector2(1.3203125, 1.390625)
+texture = ExtResource("2_l7rv4")
+
+[node name="Encoder" type="Sprite2D" parent="Cycloidal" unique_id=1931074942]
+visible = false
+position = Vector2(582, 313)
+scale = Vector2(1.203125, 1.203125)
+texture = ExtResource("2_l7rv4")
+
+[node name="Frameless torque motor" type="Sprite2D" parent="Cycloidal" unique_id=265140406]
+visible = false
+position = Vector2(581.99994, 313)
+scale = Vector2(1.0546875, 1.0703125)
+texture = ExtResource("2_l7rv4")
+
+[node name="Case" type="Sprite2D" parent="Cycloidal" unique_id=2003482281]
+visible = false
+position = Vector2(584, 314)
+texture = ExtResource("2_l7rv4")
+
+[node name="Harmonic reducer w integr torque sensor" type="Sprite2D" parent="Cycloidal" unique_id=94012331]
+visible = false
+position = Vector2(585, 311)
+scale = Vector2(0.8671875, 0.8671875)
+texture = ExtResource("2_l7rv4")
+
+[node name="QDD leg" type="Node2D" parent="." unique_id=1382229705]
+visible = false
+
+[node name="Knee motor" type="Sprite2D" parent="QDD leg" unique_id=583085810]
+visible = false
+position = Vector2(494, 250)
+texture = ExtResource("2_l7rv4")
+
+[node name="Hip motor" type="Sprite2D" parent="QDD leg" unique_id=716173873]
+visible = false
+position = Vector2(578, 228)
+texture = ExtResource("2_l7rv4")
+
+[node name="Thigh" type="Sprite2D" parent="QDD leg" unique_id=1440510935]
+visible = false
+position = Vector2(539, 326)
+scale = Vector2(0.8125, 1.6796875)
+texture = ExtResource("2_l7rv4")
+
+[node name="Knee joint" type="Sprite2D" parent="QDD leg" unique_id=507265973]
+visible = false
+position = Vector2(528, 417)
+scale = Vector2(0.640625, 0.625)
+texture = ExtResource("2_l7rv4")
+
+[node name="Shank" type="Sprite2D" parent="QDD leg" unique_id=645867822]
+visible = false
+position = Vector2(667, 457.99997)
+scale = Vector2(2.21875, 0.5703125)
+texture = ExtResource("2_l7rv4")
+
+[node name="Direct drive linear" type="Node2D" parent="." unique_id=345028188]
+visible = false
+
+[node name="Electronics" type="Sprite2D" parent="Direct drive linear" unique_id=298391719]
+visible = false
+position = Vector2(463.99997, 268)
+scale = Vector2(1.4296875, 0.6523439)
+texture = ExtResource("2_l7rv4")
+
+[node name="Stator" type="Sprite2D" parent="Direct drive linear" unique_id=856158614]
+visible = false
+position = Vector2(536, 303)
+scale = Vector2(1.8046875, 0.6015625)
+texture = ExtResource("2_l7rv4")
+
+[node name="Magnets" type="Sprite2D" parent="Direct drive linear" unique_id=1764651766]
+visible = false
+position = Vector2(558, 302)
+scale = Vector2(0.625, 0.34375)
+texture = ExtResource("2_l7rv4")
+
+[node name="Slider" type="Sprite2D" parent="Direct drive linear" unique_id=806239340]
+visible = false
+position = Vector2(706, 337)
+scale = Vector2(2.4765625, 0.234375)
+texture = ExtResource("2_l7rv4")
+
+[node name="Score" type="RichTextLabel" parent="." unique_id=1278035695]
+offset_left = 32.0
+offset_top = 118.0
+offset_right = 324.0
+offset_bottom = 174.0
+
+[node name="DO" type="RichTextLabel" parent="." unique_id=2115006165]
+offset_left = 28.0
+offset_top = 43.0
+offset_right = 337.0
+offset_bottom = 96.0
