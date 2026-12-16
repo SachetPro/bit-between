@@ -1,6 +1,6 @@
 [background arg="res://Sprites/bg/mcroom-night.png" fade="0.0"]
 join Kexin center [animation="Instant In"]
-Kexin (me): So so so cool!
+Kexin (me): So so so cool! i can talk whatever i want hahahahahah i'm so cool!
 Kexin (close): *smooch*
 Kexin (shy): Hehe....
 [text_input var="player_info.name"]

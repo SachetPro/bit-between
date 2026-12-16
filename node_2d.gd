@@ -13,12 +13,12 @@ var rps = 50
 var pws = 10
 
 func _ready():
-	if hps == 100:
-		get_tree().change_scene_to_file("res://sylvegame.tscn")
+	if hps != 100:
+		#get_tree().change_scene_to_file("res://sylvegame.tscn")
+		pass
 	else:
 		Dialogic.start("day1")
 		Dialogic.signal_event.connect(_on_dialogic_signal)
-
 
 func _on_dialogic_signal(argument:String):
 	if argument == "fight_s":

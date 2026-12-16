@@ -39,7 +39,8 @@ directories/dtl_directory={
 layout/style_directory={
 "": "res://Style/custom_style.tres",
 "custom_style": "res://Style/custom_style.tres",
-"fight_style": "res://Style/fight/fight_style.tres"
+"fight_style": "res://Style/fight/fight_style.tres",
+"shaki": "res://Sprites/bg/shaki.tres"
 }
 variables={
 "a_hp": 100,
@@ -90,7 +91,7 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
-layout/style_list=["res://Style/custom_style.tres", "res://Style/fight/fight_style.tres"]
+layout/style_list=["res://Style/custom_style.tres", "res://Style/fight/fight_style.tres", "res://Sprites/bg/shaki.tres"]
 layout/default_style="res://Style/custom_style.tres"
 glossary/default_case_sensitive=true
 animations/join_default="Instant In"
