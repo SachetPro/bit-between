@@ -11,6 +11,23 @@
 [ext_resource type="Texture2D" uid="uid://uqaj0m8nwf0e" path="res://Sprites/ui/rp-dam.png" id="7_hqns4"]
 [ext_resource type="Texture2D" uid="uid://d3i5ww3s7bi7o" path="res://Sprites/ui/pw-full.png" id="7_x0ka3"]
 [ext_resource type="Texture2D" uid="uid://btv23or77ohi5" path="res://Sprites/ui/pw-dam.png" id="10_x0ka3"]
+[ext_resource type="PackedScene" uid="uid://blbehn15uw2jf" path="res://line.tscn" id="12_x0ka3"]
+[ext_resource type="Script" uid="uid://c8rkuctuao80t" path="res://highbox.gd" id="13_0h7mo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nr8wp"]
+size = Vector2(1410, 1479.0322)
+
+[sub_resource type="Animation" id="Animation_0h7mo"]
+resource_name = "lines"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nr8wp"]
+_data = {
+&"lines": SubResource("Animation_0h7mo")
+}
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_d2bti"]
+a = Vector2(2614.545, 137.35)
+b = Vector2(2614.5803, 697.6049)
 
 [node name="Node2D" type="Node2D" unique_id=1358863266]
 script = ExtResource("1_wtcfe")
@@ -22,7 +39,21 @@ scale = Vector2(0.81, 0.81)
 transform = Transform2D(0.81, 0, 0, 0.81, 820, 30)
 
 [node name="mouse" parent="CanvasLayer" unique_id=1138289269 instance=ExtResource("2_hqns4")]
-position = Vector2(1215, 328)
+z_index = 4096
+position = Vector2(1213.5802, 328.39508)
+
+[node name="hurtbox" type="Area2D" parent="CanvasLayer/mouse" unique_id=895271416]
+collision_layer = 4
+collision_mask = 2
+
+[node name="ouch" type="CollisionShape2D" parent="CanvasLayer/mouse/hurtbox" unique_id=810435629]
+rotation = 0.7853982
+scale = Vector2(0.35, 0.35)
+shape = SubResource("RectangleShape2D_nr8wp")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/mouse" unique_id=364728062]
+wait_time = 2.0
+one_shot = true
 
 [node name="Bars" type="Node2D" parent="CanvasLayer" unique_id=716162231]
 visible = false
@@ -90,3 +121,22 @@ step = 0.1
 value = 10.0
 texture_under = ExtResource("6_hqns4")
 texture_progress = ExtResource("10_x0ka3")
+
+[node name="fightke" type="AnimationPlayer" parent="CanvasLayer" unique_id=1932117957]
+libraries/ = SubResource("AnimationLibrary_nr8wp")
+
+[node name="line" parent="CanvasLayer" unique_id=809087289 instance=ExtResource("12_x0ka3")]
+z_index = 4095
+
+[node name="highbox" type="Area2D" parent="CanvasLayer/line" unique_id=1147085424]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("13_0h7mo")
+
+[node name="hit" type="CollisionShape2D" parent="CanvasLayer/line/highbox" unique_id=784746773]
+position = Vector2(-2614.545, -76.35)
+shape = SubResource("SegmentShape2D_d2bti")
+
+[connection signal="area_entered" from="CanvasLayer/mouse/hurtbox" to="CanvasLayer/mouse" method="_on_hurtbox_area_entered"]
+[connection signal="timeout" from="CanvasLayer/mouse/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/mouse/Timer" to="CanvasLayer/mouse" method="_on_timer_timeout"]

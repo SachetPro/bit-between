@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://701smnmorwnd"]
+
+[ext_resource type="Script" uid="uid://bxterv673qwco" path="res://hitbox.gd" id="1_orx6n"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_pudco"]
+a = Vector2(2, 57)
+b = Vector2(2, 618)
+
+[node name="Area2D" type="Area2D" unique_id=583668746]
+script = ExtResource("1_orx6n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669130325]
+position = Vector2(-2, 2)
+shape = SubResource("SegmentShape2D_pudco")
+
+[node name="Timer" type="Timer" parent="." unique_id=1335336213]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

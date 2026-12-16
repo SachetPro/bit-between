@@ -1,7 +1,7 @@
 [background arg="res://Sprites/bg/mcroom-night.png" fade="0.0"]
 join Kexin center [animation="Instant In"]
 Kexin (me): So so so cool! i can talk whatever i want hahahahahah i'm so cool!
-Kexin (close): *smooch*
-Kexin (shy): Hehe....
+Kexin (close): i'm so cool! wow ! wow ! i have a voice! i'm not schizo!
+Kexin (shy): wow! i can change poses! holy moly! i'm so cool!!!!!
 [text_input var="player_info.name"]
 jump fight/

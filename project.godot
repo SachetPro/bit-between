@@ -162,6 +162,12 @@ right={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="hit"
+2d_physics/layer_3="hurt"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

@@ -7,7 +7,10 @@ extends Node2D
 @onready var hp_dam = $CanvasLayer/Bars/HP/HP_under
 @onready var rp_dam = $CanvasLayer/Bars/RP/RP_under
 @onready var pw_dam = $CanvasLayer/Bars/PW/PW_under
+@onready var timer = $CanvasLayer/mouse/Timer
 
+var vulnerable := true
+var fightover := true
 var hps = 100
 var rps = 50
 var pws = 10
@@ -20,6 +23,11 @@ func _ready():
 		Dialogic.start("day1")
 		Dialogic.signal_event.connect(_on_dialogic_signal)
 
+func changek1():
+	if fightover:
+		fightover = false
+		Dialogic.start("day1_afterf")
+
 func _on_dialogic_signal(argument:String):
 	if argument == "fight_s":
 		bars.visible = true
@@ -30,7 +38,9 @@ func _process(_delta: float) -> void:
 	hp.value = Dialogic.VAR.player_info.hp
 	rp.value = Dialogic.VAR.player_info.rp
 	pw.value = Dialogic.VAR.player_info.pw
-	if hps != Dialogic.VAR.player_info.hp:
+	if hps != Dialogic.VAR.player_info.hp and vulnerable:
+		timer.start()
+		vulnerable = false
 		await get_tree().create_timer(0.5).timeout
 		hp_dam.value = Dialogic.VAR.player_info.hp
 		hps = Dialogic.VAR.player_info.hp
@@ -42,3 +52,8 @@ func _process(_delta: float) -> void:
 		await get_tree().create_timer(0.5).timeout
 		pw_dam.value = Dialogic.VAR.player_info.pw
 		pws = Dialogic.VAR.player_info.pw
+	if hp.value <= 40:
+		changek1()
+
+func _on_timer_timeout() -> void:
+	vulnerable = true

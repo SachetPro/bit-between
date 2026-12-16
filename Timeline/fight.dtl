@@ -53,8 +53,6 @@ Kexin came closer to you
 		jump check
 
 label check
-if {player_info.hp} <= 45.0:
-	jump day1_afterf/
 if {k_hp} <= 160:
 	jump pull
 else:
@@ -308,5 +306,5 @@ Kexin is unnervingly focused on you
 - Pass
 	You decided to beat the scrap out of it!
 	You
-	
+
 jump check

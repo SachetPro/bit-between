@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://blbehn15uw2jf"]
+
+[ext_resource type="Texture2D" uid="uid://dlbu50a2rnt4m" path="res://Sprites/ui/linetexture.png" id="1_nt5om"]
+
+[node name="line" type="Line2D" unique_id=809087289]
+points = PackedVector2Array(0, 56, 0, 622)
+width = 5.785
+texture = ExtResource("1_nt5om")
+texture_mode = 2
+sharp_limit = 4.0
