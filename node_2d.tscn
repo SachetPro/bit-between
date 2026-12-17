@@ -54,7 +54,7 @@ scale = Vector2(0.35, 0.35)
 shape = SubResource("RectangleShape2D_nr8wp")
 
 [node name="Timer" type="Timer" parent="CanvasLayer/mouse" unique_id=364728062]
-wait_time = 2.0
+wait_time = 1.5
 one_shot = true
 
 [node name="Bars" type="Node2D" parent="CanvasLayer" unique_id=716162231]

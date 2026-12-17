@@ -54,3 +54,6 @@ func _process(_delta: float) -> void:
 		pws = Dialogic.VAR.player_info.pw
 	if hp.value <= 40:
 		changek1()
+
+func _on_timer_timeout() -> void:
+	vulnerable = true

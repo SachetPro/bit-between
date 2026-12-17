@@ -13,7 +13,6 @@ func _physics_process(delta: float) -> void:
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if area == hitbox and vulnerable:
-		print("hit")
 		Dialogic.VAR.player_info.hp -= hitbox.dam
 		vulnerable = false
 
