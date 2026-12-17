@@ -101,7 +101,7 @@ extensions_folder="res://addons/dialogic_additions"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/candlestick_chart/plugin.cfg", "res://addons/dialogic/plugin.cfg", "res://addons/drag_and_drop/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
 
 [file_customization]
 

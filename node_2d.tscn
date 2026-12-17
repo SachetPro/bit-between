@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://btv23or77ohi5" path="res://Sprites/ui/pw-dam.png" id="10_x0ka3"]
 [ext_resource type="PackedScene" uid="uid://blbehn15uw2jf" path="res://line.tscn" id="12_x0ka3"]
 [ext_resource type="Script" uid="uid://c8rkuctuao80t" path="res://highbox.gd" id="13_0h7mo"]
+[ext_resource type="Script" uid="uid://q4boo4jk3ojt" path="res://bullethell scripts/bullet_spawner.gd" id="15_ta5nu"]
+[ext_resource type="Texture2D" uid="uid://c32k3yk7esv7n" path="res://Sprites/ui/indicator1.png" id="16_flf07"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nr8wp"]
 size = Vector2(1410, 1479.0322)
@@ -137,6 +139,18 @@ script = ExtResource("13_0h7mo")
 position = Vector2(-2614.545, -76.35)
 shape = SubResource("SegmentShape2D_d2bti")
 
+[node name="Spawn" type="Node2D" parent="CanvasLayer" unique_id=845264774]
+script = ExtResource("15_ta5nu")
+
+[node name="BullSpawn" type="Sprite2D" parent="CanvasLayer/Spawn" unique_id=2018995094]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("16_flf07")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Spawn" unique_id=400077464]
+
+[node name="rotatatatata" type="Node2D" parent="CanvasLayer/Spawn" unique_id=1057256848]
+
 [connection signal="area_entered" from="CanvasLayer/mouse/hurtbox" to="CanvasLayer/mouse" method="_on_hurtbox_area_entered"]
 [connection signal="timeout" from="CanvasLayer/mouse/Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/mouse/Timer" to="CanvasLayer/mouse" method="_on_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/Spawn/Timer" to="CanvasLayer/Spawn" method="_on_timer_timeout"]

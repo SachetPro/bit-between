@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dd4dyvsuahga"]
+
+[ext_resource type="Script" uid="uid://q4boo4jk3ojt" path="res://bullethell scripts/bullet_spawner.gd" id="1_x73j5"]
+[ext_resource type="Texture2D" uid="uid://c32k3yk7esv7n" path="res://Sprites/ui/indicator1.png" id="2_3ofar"]
+
+[node name="BulletSpawner" type="Node2D" unique_id=463345931]
+script = ExtResource("1_x73j5")
+
+[node name="pawpringal" type="Sprite2D" parent="." unique_id=13031170]
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("2_3ofar")
+
+[node name="Timer" type="Timer" parent="." unique_id=1942017973]
+
+[node name="rotatatatata" type="Node2D" parent="." unique_id=658777836]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

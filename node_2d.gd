@@ -17,7 +17,7 @@ var pws = 10
 
 func _ready():
 	if hps != 100:
-		#get_tree().change_scene_to_file("res://sylvegame.tscn")
+		#get_tree().change_scene_to_file("res://bullethell scripts/bullet_spawner.tscn")
 		pass
 	else:
 		Dialogic.start("day1")
@@ -54,6 +54,3 @@ func _process(_delta: float) -> void:
 		pws = Dialogic.VAR.player_info.pw
 	if hp.value <= 40:
 		changek1()
-
-func _on_timer_timeout() -> void:
-	vulnerable = true

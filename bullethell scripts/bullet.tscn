@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d0h6kmj5m464p"]
+
+[ext_resource type="Script" uid="uid://bjkj1pf6ag61y" path="res://bullethell scripts/bullet.gd" id="1_acwe6"]
+[ext_resource type="Texture2D" uid="uid://co0fx8lwcbkxd" path="res://Sprites/ui/circle.png" id="2_7cs5f"]
+
+[node name="Bullet" type="Node2D" unique_id=1741498880]
+z_index = 4096
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_acwe6")
+
+[node name="pawmeaf is gay" type="Sprite2D" parent="." unique_id=1267576335]
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("2_7cs5f")
+
+[node name="Timer" type="Timer" parent="." unique_id=1868429823]
+wait_time = 5.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
