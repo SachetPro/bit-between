@@ -166,12 +166,12 @@ jump check
 
 label fixes
 [timed_choice time_limit="1.5" default_choice="3.0"]
-Kexin 
+Kexin
 jump check
 
 label stares
 [timed_choice time_limit="1.5" default_choice="4.0"]
-Kexin 
+Kexin
 jump check
 
 label pins
@@ -302,7 +302,7 @@ Kexin is unnervingly focused on you
 	Its steps were phony when you observe them close
 	In a mere moment you found yourself tied with cables around
 	set {player_info.hp} -= 15.0
-	And 
+	And
 - Pass
 	You decided to beat the scrap out of it!
 	You

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cajcqml4o53c"]
+
+[ext_resource type="Texture2D" uid="uid://co0fx8lwcbkxd" path="res://Sprites/ui/circle.png" id="1_dwebk"]
+[ext_resource type="Script" uid="uid://bjkj1pf6ag61y" path="res://bullethell scripts/bullet.gd" id="1_e4qgp"]
+
+[node name="the truth" type="CanvasLayer" unique_id=1474875379]
+layer = 3
+scale = Vector2(0.6, 0.6)
+transform = Transform2D(0.6, 0, 0, 0.6, 0, 0)
+
+[node name="is that" type="Node2D" parent="." unique_id=14780001]
+script = ExtResource("1_e4qgp")
+
+[node name="pawmeaf is" type="Sprite2D" parent="is that" unique_id=1437744560]
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("1_dwebk")
+
+[node name="not gay" type="Timer" parent="is that" unique_id=1364865307]
+wait_time = 5.0
+
+[connection signal="timeout" from="is that/not gay" to="is that" method="_on_timer_timeout"]

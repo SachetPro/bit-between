@@ -27,9 +27,8 @@ _data = {
 &"lines": SubResource("Animation_0h7mo")
 }
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_d2bti"]
-a = Vector2(2614.545, 137.35)
-b = Vector2(2614.5803, 697.6049)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2bti"]
+size = Vector2(9, 566)
 
 [node name="Node2D" type="Node2D" unique_id=1358863266]
 script = ExtResource("1_wtcfe")
@@ -129,6 +128,7 @@ libraries/ = SubResource("AnimationLibrary_nr8wp")
 
 [node name="line" parent="CanvasLayer" unique_id=809087289 instance=ExtResource("12_x0ka3")]
 z_index = 4095
+width = 10.0
 
 [node name="highbox" type="Area2D" parent="CanvasLayer/line" unique_id=1147085424]
 collision_layer = 2
@@ -136,8 +136,9 @@ collision_mask = 4
 script = ExtResource("13_0h7mo")
 
 [node name="hit" type="CollisionShape2D" parent="CanvasLayer/line/highbox" unique_id=784746773]
-position = Vector2(-2614.545, -76.35)
-shape = SubResource("SegmentShape2D_d2bti")
+position = Vector2(-0.06, 339)
+scale = Vector2(0.96, 0.96)
+shape = SubResource("RectangleShape2D_d2bti")
 
 [node name="Spawn" type="Node2D" parent="CanvasLayer" unique_id=845264774]
 script = ExtResource("15_ta5nu")

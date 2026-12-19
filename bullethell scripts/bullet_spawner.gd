@@ -4,9 +4,9 @@ const bullet_scene = preload("res://bullethell scripts/bullet.tscn")
 @onready var shoot_timer = $Timer
 @onready var rotater = $rotatatatata
 
-const rotate_speed = 160
-const shoot_timer_wait_time = 0.1
-const spawn_point_count = 6
+const rotate_speed = 150
+const shoot_timer_wait_time = 0.2
+const spawn_point_count = 4
 const radius = 25
 
 func _ready():	
@@ -18,7 +18,6 @@ func _ready():
 		spawn_point.position = pos
 		spawn_point.rotation = pos.angle()
 		rotater.add_child(spawn_point)
-		
 	shoot_timer.wait_time = shoot_timer_wait_time
 	shoot_timer.start()
 
@@ -29,6 +28,6 @@ func _process(delta):
 func _on_timer_timeout() -> void:
 	for s in rotater.get_children():
 		var bullet = bullet_scene.instantiate()
-		get_tree().root.add_child(bullet)
+		get_parent().add_child(bullet)
 		bullet.position = s.global_position
 		bullet.rotation = s.global_rotation	

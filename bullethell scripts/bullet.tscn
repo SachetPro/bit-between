@@ -13,6 +13,6 @@ scale = Vector2(0.06, 0.06)
 texture = ExtResource("2_7cs5f")
 
 [node name="Timer" type="Timer" parent="." unique_id=1868429823]
-wait_time = 5.0
+wait_time = 4.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
