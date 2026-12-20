@@ -1,36 +1,32 @@
 [signal arg="fight_s"]
 leave --All--
-[background arg="res://Sprites/cgs/k-fight.png" fade="0.0"]
 [style name="fight_style"]
-Kexin came closer to you
-[timed_choice time_limit="1.5" default_choice="2.1"]
+Kexin\: Figure out what you should do
+Kexin comes closer to you
+[timed_choice time_limit="0.66" default_choice="1"]
+label notfirst
 - Wait
-	You decided to relax a bit
-	Kexin didn't mind that aswell...
+	Kexin didn't mind that
 	set {player_info.rp} += 3.0
 	set {player_info.pw} += 4.0
 	jump taser
 - Punch
-	You punched it with a bare fist
 	Starting fight like real bruiser!
 	set {k_hp} -= {int(0.3*{player_info.pw})}
-	...ouch ouch, beating metal would be a bit hurting...
-	Kexin\: Not bad, you’re starting to understand. Now let’s play seriously
 	jump check
 - Bite
-	You bit Kexin, but it wasn't effective...
 	Bitting metal isn't effective in general...
 	set {player_info.hp} -= 1.0
 	set {k_hp} -= {int(0.1*{player_info.pw})}
-	Kexin\: Oh. Wow, I thought you’d be more mindful…
 	jump check
 - Grip
+	label grip
 	You gripped the robot
 	You aim at…
-	[timed_choice time_limit="1.5" default_choice="4.0"]
+	[timed_choice time_limit="0.66" default_choice="4.0"]
 	- Chestplate
 		You pushed Kexin down, firmly
-		You did poprigunchik on it, kicking its chest with feet
+		You did poprigunchik on it
 		Kexin is ahuel
 		set {k_hp} -= {int(0.6*{player_info.pw})}
 		jump check
@@ -40,14 +36,10 @@ Kexin came closer to you
 		jump check
 	- Side
 		HIYYAAAAA!
-		You lifted your right leg, making a perfect side kick!
-		Kexin didn't even expect you had such skills...
-		(It worked only from pure luck)
 		set {k_hp} -= {int(0.4*{player_info.pw})}
 		set {player_info.rp} += 8.0
 		jump check
 	- Legs
-		You kick its legs so it loses balance
 		Kexin didn't fall down, but still got damage
 		set {k_hp} -= {int(0.1*{player_info.pw})}
 		jump check
@@ -56,7 +48,7 @@ label check
 if {k_hp} <= 160:
 	jump pull
 else:
-	set {k_rand} = range(1,8).pick_random()
+	set {k_rand} = range(1,9).pick_random()
 	if {k_rand} == 1.0:
 		jump taser
 	elif {k_rand} == 2.0:
@@ -73,55 +65,41 @@ else:
 		jump pins
 	elif {k_rand} == 8.0:
 		jump punch
+	elif {k_rand} == 9.0:
+		jump punch
 
 label ready
-Kexin is ready to not not not not not not not not parry your attack!
-[timed_choice time_limit="1.5" default_choice="3.0"]
+Kexin is ready to not not not not parry your attack!
+[timed_choice time_limit="0.66" default_choice="3.0"]
 - Bite
-	...
-	Huh
 	Kexin can't bite you back
-	You succesfully grawed on his cables!
 	set {k_hp} -= {int(0.7*{player_info.pw})}
-	jump check
+- Wait
+	Nice! You knew Kexin would parry you!
+	set {player_info.rp} += 5.0
+	set {player_info.pw} += 1.0
 - Strike
 	Are you blind or something?
-	Kexin parried you effortlesly
 	set {player_info.hp} -= 10.0
-	jump check
 - Attack
-	Couldn't you see it won't parry you?
 	Kexin parried you, adding a bit of shock
 	Electric shock
 	set {player_info.hp} -= 10.0
-	jump check
-- Wait
-	Nice! You knew Kexin would parry you!
-	Kexin nods in respect
-	set {player_info.rp} += 5.0
-	set {player_info.pw} += 1.0
-	jump check
+jump check
 
 label catch
 Kexin caught you with own wires!
-[timed_choice time_limit="1.5" default_choice="4.0"]
+[timed_choice time_limit="0.66" default_choice="4.0"]
 - Tear off
-	You tried to rip these wires apart with bare hands
-	Didn't work, but Kexin found your attempts funny
 	It released you
 	...after giving you a lovely low blow
 	set {player_info.hp} -= 12.0
 	jump check
 - Bite
-	You bit down the wires hard
 	Kexin immediately let you go as if afraid of something
 	set {k_hp} -= {int(0.3*{player_info.pw})}
 	jump check
 - Struggle
-	You struggled with everything you had
-	The bot watched your suffering a little longer
-	It even tightened you a bit for amusement
-	Kexin could observe you like that all day, but released you
 	You're tired as hell
 	set {player_info.pw} -= 3.0
 - Wait
@@ -136,24 +114,15 @@ jump check
 
 label aims
 Kexin aims at you!
-[timed_choice time_limit="1.5" default_choice="1.0"]
+[timed_choice time_limit="0.66" default_choice="1.0"]
 - Jump
-	You started jumping
 	It probably won't shoot that accurately if you-
 	set {player_info.hp} -= 20.0
-	...
-	No, it will shoot flawlessly
 - Aim
 	You aimed back at it to assert dominance
-	But before you even turned to it, Kexin already shot you
+	But Kexin already shot you
 	set {player_info.hp} -= 20.0
 - Dance
-	You started dancing slightly...
-	...to...
-	...
-	...out of nervousness probably?
-	...
-	...
 	Just die already, jeez
 	set {player_info.hp} -= 30.0
 - Run
@@ -165,48 +134,70 @@ Kexin aims at you!
 jump check
 
 label fixes
-[timed_choice time_limit="1.5" default_choice="3.0"]
-Kexin
+Kexin fixes own tie!
+[timed_choice time_limit="0.66" default_choice="4.0"]
+- Attack
+	Kexin parried you effortlessly
+	set {player_info.hp} -= 15.0
+- Wink
+	Oooo, flirty, ain't we?
+	set {player_info.hp} += 6.0
+- Bite
+	You bit its tie for some reason
+	set {k_hp} -= {int(0.1*{player_info.pw})}
+- Wait
+	Kexin's now lookin' good!
+	set {player_info.hp} += 2.0
+	set {player_info.rp} += 3.0
+	set {player_info.pw} += 3.0
 jump check
 
 label stares
-[timed_choice time_limit="1.5" default_choice="4.0"]
-Kexin
+Kexin stares at you
+[timed_choice time_limit="0.66" default_choice="1.0"]
+- Stare
+	Finally, it moved
+	set {player_info.rp} += 3.0
+	jump taser
+- Grip
+	jump grip
+- Kick
+	You missed, but Kexin liked the try
+	set {player_info.rp} += 3.0
+	set {player_info.pw} -= 3.0
+- Bite
+	Bitting metal isn't fun...
+	set {player_info.hp} -= 5.0
 jump check
 
 label pins
 Kexin pins you down!
-[timed_choice time_limit="1.5" default_choice="4.0"]
+[timed_choice time_limit="0.66" default_choice="4.0"]
 - Struggle
 	You try to get out of the grip!
-	[timed_choice time_limit="1.5" default_choice="2.0"]
+	[timed_choice time_limit="0.66" default_choice="2.0"]
 	- Not not not not not struggle
-		You tried hard, but it didn't help you to get out
 		Kexin attacked you with taser
 		set {player_info.hp} -= 10.0
 		set {player_info.pw} -= 2.0
 	- Not struggle
-		You enjoyed the view of robot on top of you
-		Kexin was romantic aswell
 		It kisses you with metallic fist!
+		set {player_info.hp} -= 10.0
+		set {player_info.pw} -= 2.0
 	- Not not not struggle
 		You kept laying down helplessly
-		Kexin
+		set {player_info.hp} -= 10.0
+		set {player_info.pw} -= 2.0
 	- Not not not not struggle
-		You got out of the grip!
 		You even kicked Kexin out of flustration
-		It was quite innappropriate position...
 		set {k_hp} -= {int(0.3*{player_info.pw})}
 		set {player_info.rp} += 2.0
 	jump check
 - Hit
 	You smacked that thing as a true badass!
-	Kexin got off you
 	set {k_hp} -= {int(0.2*{player_info.pw})}
 	jump check
 - Bite
-	You... why you keep doing this?...
-	...
 	Kexin uppercut you with knee
 	set {player_info.hp} -= 20.0
 	jump check
@@ -219,16 +210,14 @@ Kexin pins you down!
 
 label punch
 Kexin is about to smack you...
-[timed_choice time_limit="1.5" default_choice="3.0"]
+[timed_choice time_limit="0.66" default_choice="3.0"]
 - Parry
-	You parried the punch successfully!
 	Kexin's impressed
 	set {player_info.rp} += 10.0
 	set {k_hp} -= {int(0.5*{player_info.pw})}
 	jump check
 - Bite
-	Your teeth hurt badly after bitting the metal
-	And it didn't help you from getting the impact
+	It didn't help you from getting the impact
 	set {player_info.hp} -= 6.0
 	set {player_info.pw} -= 2.0
 	jump check
@@ -240,12 +229,12 @@ Kexin is about to smack you...
 - Dodge
 	You dodged at the last second
 	Kexin likes you
-	set {player_info.rp} -= 3.0
+	set {player_info.rp} -= 9.0
 	jump check
 
 label taser
 Kexin lunged forward, preparing a taser
-[timed_choice time_limit="1.5" default_choice="1.0"]
+[timed_choice time_limit="0.66" default_choice="1.0"]
 - Wait
 	I thought you had at least some survival insticts...
 	set {player_info.hp} -= 10.0
@@ -261,15 +250,14 @@ Kexin lunged forward, preparing a taser
 	set {player_info.rp} += 3.0
 	jump check
 - Bite
-	You tried bitting Kexin's wires but ended up electrocutting your not golden tooth
-	AndDOFEAHUIHUFDHDUFHASDFUIHR938HF!!!
+	Electrify my heart-art-art-art-art-art-oh-ooh-ooh
 	set {player_info.hp} -= 20.0
 	set {player_info.pw} -= 5.0
 	jump check
 
 label pull
 Kexin is unnervingly focused on you
-[timed_choice time_limit="1.5" default_choice="3.0"]
+[timed_choice time_limit="0.66" default_choice="3.0"]
 - Smash
 	Wouldn't lie, the bot looks quite alluring with such stare
 	Smash
@@ -295,16 +283,23 @@ Kexin is unnervingly focused on you
 	Clots inside boiled, air smelled of melting bones
 	You couldn't move at the moment when it needed the most
 	Heart fused with empty stomach and there was no bile to burn the pain
-	And it kept going... and going...
+	And it kept going...
+	...and going...
 - Staredown
 	You glared at Kexin as it approached
 	Slowly
 	Its steps were phony when you observe them close
 	In a mere moment you found yourself tied with cables around
 	set {player_info.hp} -= 15.0
-	And
+	And then you felt countless needles stabbed into you
+	Then
+	set {player_info.hp} -= 20.0
+	Then agony filled your body, to the deepest core
+	Body seemed like it evaporated with each millisecond
+	You lost own voice, you couldn't scream
+	The electric power inside you tore your organs
+	Slowly...
 - Pass
 	You decided to beat the scrap out of it!
 	You
-
 jump check

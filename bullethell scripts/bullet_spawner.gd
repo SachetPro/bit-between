@@ -3,11 +3,12 @@ extends Node2D
 const bullet_scene = preload("res://bullethell scripts/bullet.tscn")
 @onready var shoot_timer = $Timer
 @onready var rotater = $rotatatatata
+var getthere = false
 
-const rotate_speed = 150
-const shoot_timer_wait_time = 0.2
-const spawn_point_count = 4
-const radius = 25
+var rotate_speed = 30
+var shoot_timer_wait_time = 0.1
+var spawn_point_count = 10
+var radius = 25
 
 func _ready():	
 	var step = 2 * PI / spawn_point_count
@@ -26,8 +27,24 @@ func _process(delta):
 	rotater.rotation_degrees = fmod(new_rotation, 360)
 
 func _on_timer_timeout() -> void:
-	for s in rotater.get_children():
-		var bullet = bullet_scene.instantiate()
-		get_parent().add_child(bullet)
-		bullet.position = s.global_position
-		bullet.rotation = s.global_rotation	
+	if getthere:
+		for s in rotater.get_children():
+			var bullet = bullet_scene.instantiate()
+			get_parent().add_child(bullet)
+			bullet.position = s.global_position
+			bullet.rotation = s.global_rotation	
+
+func _on_getthere_timeout() -> void:
+	var layout := Dialogic.Styles.get_layout_node()
+	layout.hide()
+	getthere = true
+	$getout.start()
+	$change.start()
+
+func _on_getout_timeout() -> void:
+	getthere = false
+
+func _on_change_timeout() -> void:
+	radius -= 10
+	spawn_point_count += 6
+	rotate_speed += 10

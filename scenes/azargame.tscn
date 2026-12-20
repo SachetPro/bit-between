@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dhs20sjvbux4"]
 
-[ext_resource type="Script" uid="uid://2q7dgmtaxq3l" path="res://azargame.gd" id="1_s5xpi"]
+[ext_resource type="Script" uid="uid://2q7dgmtaxq3l" path="res://scripts/azargame.gd" id="1_s5xpi"]
 [ext_resource type="PackedScene" uid="uid://dwbe8lew7dtrb" path="res://azar/dropzone.tscn" id="2_mr2ig"]
 [ext_resource type="Texture2D" uid="uid://bkk1xi8asj1jw" path="res://icon.svg" id="2_o81tp"]
 

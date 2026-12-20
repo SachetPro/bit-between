@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://2386obdxd1m3"]
 
-[ext_resource type="Script" uid="uid://dsc5pgc41nh3x" path="res://hitbox.gd" id="1_68eq2"]
+[ext_resource type="Script" uid="uid://dsc5pgc41nh3x" path="res://scripts/hitbox.gd" id="1_68eq2"]
 
 [node name="Hitbox" type="Area2D" unique_id=1802402592]
 collision_layer = 2

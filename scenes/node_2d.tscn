@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cl13f2xrmcipl"]
 
-[ext_resource type="Script" uid="uid://cuv5jsdoav4p5" path="res://node_2d.gd" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://cuv5jsdoav4p5" path="res://scripts/node_2d.gd" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://dpctkxqskocfo" path="res://Sprites/ui/hp-empty.png" id="2_d21ai"]
-[ext_resource type="PackedScene" uid="uid://slg37wk46s52" path="res://mouse.tscn" id="2_hqns4"]
+[ext_resource type="PackedScene" uid="uid://slg37wk46s52" path="res://scenes/mouse.tscn" id="2_hqns4"]
 [ext_resource type="Texture2D" uid="uid://tpfxyt4q3oa7" path="res://Sprites/ui/hp-full.png" id="3_rj586"]
 [ext_resource type="Texture2D" uid="uid://bxyxa34so388w" path="res://Sprites/ui/rp-empty.png" id="4_4d7sh"]
 [ext_resource type="Texture2D" uid="uid://js8wtykt7sxf" path="res://Sprites/ui/hp-dam.png" id="4_ir8iy"]
@@ -11,24 +11,79 @@
 [ext_resource type="Texture2D" uid="uid://uqaj0m8nwf0e" path="res://Sprites/ui/rp-dam.png" id="7_hqns4"]
 [ext_resource type="Texture2D" uid="uid://d3i5ww3s7bi7o" path="res://Sprites/ui/pw-full.png" id="7_x0ka3"]
 [ext_resource type="Texture2D" uid="uid://btv23or77ohi5" path="res://Sprites/ui/pw-dam.png" id="10_x0ka3"]
-[ext_resource type="PackedScene" uid="uid://blbehn15uw2jf" path="res://line.tscn" id="12_x0ka3"]
-[ext_resource type="Script" uid="uid://c8rkuctuao80t" path="res://highbox.gd" id="13_0h7mo"]
+[ext_resource type="PackedScene" uid="uid://blbehn15uw2jf" path="res://scenes/line.tscn" id="12_x0ka3"]
+[ext_resource type="Script" uid="uid://c8rkuctuao80t" path="res://scripts/highbox.gd" id="13_0h7mo"]
 [ext_resource type="Script" uid="uid://q4boo4jk3ojt" path="res://bullethell scripts/bullet_spawner.gd" id="15_ta5nu"]
 [ext_resource type="Texture2D" uid="uid://c32k3yk7esv7n" path="res://Sprites/ui/indicator1.png" id="16_flf07"]
+[ext_resource type="AudioStream" uid="uid://x358gqayyedg" path="res://ost/no regrets.wav" id="16_ta5nu"]
+[ext_resource type="PackedScene" uid="uid://c3e0yq6f5mky4" path="res://scenes/cypher_mmmm.tscn" id="17_x63s8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nr8wp"]
 size = Vector2(1410, 1479.0322)
 
+[sub_resource type="Animation" id="Animation_flf07"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../noregrets:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Spawn:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-948.14825, 801.2346)]
+}
+
 [sub_resource type="Animation" id="Animation_0h7mo"]
 resource_name = "lines"
+length = 116.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../noregrets:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Spawn:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(29.089533, 38.452236, 38.507008, 48.423374),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-948.14825, 801.2346), Vector2(161.72845, -72.8396), Vector2(128.39505, 797.53094), Vector2(-704.9383, -74.07416)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nr8wp"]
 _data = {
+&"RESET": SubResource("Animation_flf07"),
 &"lines": SubResource("Animation_0h7mo")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d2bti"]
-size = Vector2(9, 566)
+size = Vector2(9, 311.11115)
 
 [node name="Node2D" type="Node2D" unique_id=1358863266]
 script = ExtResource("1_wtcfe")
@@ -43,7 +98,7 @@ transform = Transform2D(0.81, 0, 0, 0.81, 820, 30)
 z_index = 4096
 position = Vector2(1213.5802, 328.39508)
 
-[node name="hurtbox" type="Area2D" parent="CanvasLayer/mouse" unique_id=895271416]
+[node name="hurtbox" type="Area2D" parent="CanvasLayer/mouse" unique_id=895271416 groups=["hurt"]]
 collision_layer = 4
 collision_mask = 2
 
@@ -128,19 +183,20 @@ libraries/ = SubResource("AnimationLibrary_nr8wp")
 
 [node name="line" parent="CanvasLayer" unique_id=809087289 instance=ExtResource("12_x0ka3")]
 z_index = 4095
-width = 10.0
+width = 25.0
 
-[node name="highbox" type="Area2D" parent="CanvasLayer/line" unique_id=1147085424]
+[node name="highbox" type="Area2D" parent="CanvasLayer/line" unique_id=1147085424 groups=["hit"]]
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("13_0h7mo")
 
 [node name="hit" type="CollisionShape2D" parent="CanvasLayer/line/highbox" unique_id=784746773]
-position = Vector2(-0.06, 339)
-scale = Vector2(0.96, 0.96)
+position = Vector2(-0.06, 341)
+scale = Vector2(1.8, 1.8)
 shape = SubResource("RectangleShape2D_d2bti")
 
 [node name="Spawn" type="Node2D" parent="CanvasLayer" unique_id=845264774]
+position = Vector2(-948.14825, 801.2346)
 script = ExtResource("15_ta5nu")
 
 [node name="BullSpawn" type="Sprite2D" parent="CanvasLayer/Spawn" unique_id=2018995094]
@@ -151,7 +207,29 @@ texture = ExtResource("16_flf07")
 
 [node name="rotatatatata" type="Node2D" parent="CanvasLayer/Spawn" unique_id=1057256848]
 
+[node name="getthere" type="Timer" parent="CanvasLayer/Spawn" unique_id=1837045819]
+wait_time = 29.0
+one_shot = true
+
+[node name="getout" type="Timer" parent="CanvasLayer/Spawn" unique_id=1181540178]
+wait_time = 19.5
+one_shot = true
+
+[node name="change" type="Timer" parent="CanvasLayer/Spawn" unique_id=1813663073]
+wait_time = 9.75
+one_shot = true
+
+[node name="noregrets" type="AudioStreamPlayer2D" parent="." unique_id=1896134949]
+stream = ExtResource("16_ta5nu")
+volume_db = 6.0
+
+[node name="cypher mmmm" parent="." unique_id=260419271 instance=ExtResource("17_x63s8")]
+position = Vector2(578, 321)
+
 [connection signal="area_entered" from="CanvasLayer/mouse/hurtbox" to="CanvasLayer/mouse" method="_on_hurtbox_area_entered"]
 [connection signal="timeout" from="CanvasLayer/mouse/Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/mouse/Timer" to="CanvasLayer/mouse" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/Spawn/Timer" to="CanvasLayer/Spawn" method="_on_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/Spawn/getthere" to="CanvasLayer/Spawn" method="_on_getthere_timeout"]
+[connection signal="timeout" from="CanvasLayer/Spawn/getout" to="CanvasLayer/Spawn" method="_on_getout_timeout"]
+[connection signal="timeout" from="CanvasLayer/Spawn/change" to="CanvasLayer/Spawn" method="_on_change_timeout"]

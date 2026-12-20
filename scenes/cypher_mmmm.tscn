@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c3e0yq6f5mky4"]
+
+[ext_resource type="Script" uid="uid://by5moybwvywgy" path="res://scripts/cum_shake.gd" id="1_2on1w"]
+
+[node name="cypher mmmm" type="Camera2D" unique_id=260419271]
+offset = Vector2(-2.005, 3.005)
+script = ExtResource("1_2on1w")

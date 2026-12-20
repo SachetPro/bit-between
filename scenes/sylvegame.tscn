@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://brb5tbvda65ak"]
 
-[ext_resource type="Script" uid="uid://dc5805iml4t71" path="res://sylvegame.gd" id="1_vxh6v"]
-[ext_resource type="Script" uid="uid://cn126xrswqxbd" path="res://brawser.gd" id="2_8b0jf"]
-[ext_resource type="Script" uid="uid://cp03uoxiucgek" path="res://popup.gd" id="2_qlj7g"]
+[ext_resource type="Script" uid="uid://dc5805iml4t71" path="res://scripts/sylvegame.gd" id="1_eq58n"]
+[ext_resource type="Script" uid="uid://cn126xrswqxbd" path="res://scripts/brawser.gd" id="2_qgaki"]
+[ext_resource type="Script" uid="uid://cp03uoxiucgek" path="res://scripts/popup.gd" id="3_sw4th"]
 
 [node name="investing___" type="Node2D" unique_id=1781314968]
-script = ExtResource("1_vxh6v")
+script = ExtResource("1_eq58n")
 
 [node name="brawser" type="Node2D" parent="." unique_id=906731737]
 position = Vector2(27, 39)
-script = ExtResource("2_8b0jf")
+script = ExtResource("2_qgaki")
 
 [node name="莨菪" type="ColorRect" parent="brawser" unique_id=285983869]
 visible = false
@@ -263,7 +263,7 @@ offset_top = 182.0
 offset_right = 721.0
 offset_bottom = 400.0
 pivot_offset = Vector2(162.98, 107.95)
-script = ExtResource("2_qlj7g")
+script = ExtResource("3_sw4th")
 
 [node name="popuptext" type="RichTextLabel" parent="popup" unique_id=1569201328]
 z_index = 4

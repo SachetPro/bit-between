@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="i'm so fucking scared"
-run/main_scene="res://node_2d.tscn"
+run/main_scene="res://scenes/node_2d.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Dialogic="*uid://ds2q0uclmolvu"
 Refs="*uid://dgjctcp0w4wgu"
+Hitstop="*uid://dhef74q25j32u"
 
 [dialogic]
 
@@ -63,8 +64,8 @@ text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
 text/text_reveal_skip_delay=0.1
 text/advance_delay=0.1
-text/autoadvance_per_character_delay=0.1
-text/autoadvance_ignored_characters_enabled=true
+text/autoadvance_per_character_delay=0.01
+text/autoadvance_ignored_characters_enabled=false
 animations/join_default_length=0.5
 animations/join_default_wait=false
 animations/leave_default_length=0.5
@@ -98,6 +99,8 @@ animations/join_default="Instant In"
 animations/leave_default="Fade Out Down"
 animations/cross_fade_default="Fade Cross"
 extensions_folder="res://addons/dialogic_additions"
+text/autoskip_time_per_event=1.27
+text/autoadvance_fixed_delay=0.64
 
 [editor_plugins]
 
@@ -106,8 +109,18 @@ enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
 [file_customization]
 
 folder_colors={
+"res://Characters/": "orange",
 "res://Sprites/": "purple",
-"res://azar/": "orange"
+"res://Style/": "pink",
+"res://Tests/": "red",
+"res://Timeline/": "orange",
+"res://addons/": "purple",
+"res://azar/": "pink",
+"res://bullethell scripts/": "red",
+"res://important/": "yellow",
+"res://ost/": "green",
+"res://scenes/": "teal",
+"res://voices/": "yellow"
 }
 
 [global_group]
@@ -115,6 +128,9 @@ folder_colors={
 zone=""
 un=""
 of=""
+hit=""
+hurt=""
+cum=""
 
 [input]
 

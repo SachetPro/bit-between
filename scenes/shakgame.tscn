@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bg5uypdr53uso"]
 
-[ext_resource type="Script" uid="uid://v0swj70ymx0u" path="res://shakgame.gd" id="1_x760g"]
+[ext_resource type="Script" uid="uid://v0swj70ymx0u" path="res://scripts/shakgame.gd" id="1_x760g"]
 [ext_resource type="Texture2D" uid="uid://bkk1xi8asj1jw" path="res://icon.svg" id="2_l7rv4"]
 
 [node name="Actuators" type="Node2D" unique_id=1762919524]

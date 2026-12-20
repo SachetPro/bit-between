@@ -8,7 +8,9 @@ extends Node2D
 @onready var rp_dam = $CanvasLayer/Bars/RP/RP_under
 @onready var pw_dam = $CanvasLayer/Bars/PW/PW_under
 @onready var timer = $CanvasLayer/mouse/Timer
+@onready var kfight = $CanvasLayer/fightke
 
+var wowfight := false
 var vulnerable := true
 var fightover := true
 var hps = 100
@@ -17,7 +19,7 @@ var pws = 10
 
 func _ready():
 	if hps != 100:
-		#get_tree().change_scene_to_file("res://bullethell scripts/bullet_spawner.tscn")
+		#get_tree().change_scene_to_file("")
 		pass
 	else:
 		Dialogic.start("day1")
@@ -27,12 +29,19 @@ func changek1():
 	if fightover:
 		fightover = false
 		Dialogic.start("day1_afterf")
+		kfight.play()
 
 func _on_dialogic_signal(argument:String):
 	if argument == "fight_s":
 		bars.visible = true
+		kfight.play("lines")
+		wowfight = true
+		$CanvasLayer/Spawn/getthere.start()
 	elif argument == "fight_e":
 		bars.visible = false
+		wowfight = false
+		kfight.stop()
+		$noregrets.playing = false
 
 func _process(_delta: float) -> void:
 	hp.value = Dialogic.VAR.player_info.hp
@@ -54,6 +63,10 @@ func _process(_delta: float) -> void:
 		pws = Dialogic.VAR.player_info.pw
 	if hp.value <= 40:
 		changek1()
+	if wowfight:
+		Dialogic.Inputs.auto_advance.enabled_forced = true
+	else:
+		Dialogic.Inputs.auto_advance.enabled_forced = false
 
 func _on_timer_timeout() -> void:
 	vulnerable = true
