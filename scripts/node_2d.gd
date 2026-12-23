@@ -18,9 +18,8 @@ var rps = 50
 var pws = 10
 
 func _ready():
-	if hps != 100:
-		#get_tree().change_scene_to_file("")
-		pass
+	if hps == 100:
+		get_tree().change_scene_to_file("res://scenes/sylvegame.tscn")
 	else:
 		Dialogic.start("day1")
 		Dialogic.signal_event.connect(_on_dialogic_signal)
@@ -44,7 +43,6 @@ func _on_dialogic_signal(argument:String):
 		$noregrets.playing = false
 
 func _process(_delta: float) -> void:
-	Input.warp_mouse(0,2)
 	hp.value = Dialogic.VAR.player_info.hp
 	rp.value = Dialogic.VAR.player_info.rp
 	pw.value = Dialogic.VAR.player_info.pw

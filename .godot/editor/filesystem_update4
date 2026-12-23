@@ -1,0 +1,6 @@
+res://scenes/node_2d.tscn
+res://Style/custom_style.tres
+res://Style/fight/fight_style.tres
+res://Sprites/bg/shaki.tres
+res://scripts/azargame.gd
+res://scripts/node_2d.gd

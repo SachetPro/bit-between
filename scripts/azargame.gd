@@ -1,6 +1,6 @@
 extends Node2D
 
-var docs = preload("res://docs.tscn")
+var docs = preload("res://scenes/docs.tscn")
 
 @onready var UnA = $CanvasLayer/Unofficial/UnA
 @onready var OA = $CanvasLayer/Official/OA

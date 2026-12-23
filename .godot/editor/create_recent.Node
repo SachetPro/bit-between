@@ -1,0 +1,14 @@
+CollisionShape2D
+StaticBody2D
+Node2D
+Timer
+CPUParticles2D
+Camera2D
+VisibleOnScreenEnabler2D
+Area2D
+AudioStreamPlayer2D
+CanvasLayer
+Sprite2D
+Node
+Line2D
+AnimationPlayer
