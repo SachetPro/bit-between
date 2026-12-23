@@ -44,6 +44,7 @@ func _on_dialogic_signal(argument:String):
 		$noregrets.playing = false
 
 func _process(_delta: float) -> void:
+	Input.warp_mouse(0,2)
 	hp.value = Dialogic.VAR.player_info.hp
 	rp.value = Dialogic.VAR.player_info.rp
 	pw.value = Dialogic.VAR.player_info.pw

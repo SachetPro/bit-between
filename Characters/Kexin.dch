@@ -14,7 +14,7 @@
 "pitch_variance": 0.3,
 "skip_characters": 0.0,
 "sound_path": "res://voices/kexin.wav",
-"volume_base": -8.0,
+"volume_base": -4.0,
 "volume_variance": 0.0
 }
 },

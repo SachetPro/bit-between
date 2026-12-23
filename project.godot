@@ -100,7 +100,7 @@ animations/leave_default="Fade Out Down"
 animations/cross_fade_default="Fade Cross"
 extensions_folder="res://addons/dialogic_additions"
 text/autoskip_time_per_event=1.27
-text/autoadvance_fixed_delay=0.64
+text/autoadvance_fixed_delay=0.66
 
 [editor_plugins]
 

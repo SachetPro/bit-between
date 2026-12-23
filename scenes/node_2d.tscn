@@ -70,10 +70,10 @@ tracks/1/path = NodePath("Spawn:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(29.089533, 38.452236, 38.507008, 48.423374),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(29.1, 38.666668, 38.766666, 48.533333),
+"transitions": PackedFloat32Array(1.3195076, 1.866066, 0.5743491, 0.90125084),
 "update": 0,
-"values": [Vector2(-948.14825, 801.2346), Vector2(161.72845, -72.8396), Vector2(128.39505, 797.53094), Vector2(-704.9383, -74.07416)]
+"values": [Vector2(-948.14825, 801.2346), Vector2(161.72845, -72.8396), Vector2(-704.9383, -74.07416), Vector2(128.39505, 797.53094)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nr8wp"]
@@ -83,7 +83,10 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d2bti"]
-size = Vector2(9, 311.11115)
+size = Vector2(7.879944, 1140.6527)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x63s8"]
+size = Vector2(1163, 10)
 
 [node name="Node2D" type="Node2D" unique_id=1358863266]
 script = ExtResource("1_wtcfe")
@@ -181,20 +184,6 @@ texture_progress = ExtResource("10_x0ka3")
 [node name="fightke" type="AnimationPlayer" parent="CanvasLayer" unique_id=1932117957]
 libraries/ = SubResource("AnimationLibrary_nr8wp")
 
-[node name="line" parent="CanvasLayer" unique_id=809087289 instance=ExtResource("12_x0ka3")]
-z_index = 4095
-width = 25.0
-
-[node name="highbox" type="Area2D" parent="CanvasLayer/line" unique_id=1147085424 groups=["hit"]]
-collision_layer = 2
-collision_mask = 4
-script = ExtResource("13_0h7mo")
-
-[node name="hit" type="CollisionShape2D" parent="CanvasLayer/line/highbox" unique_id=784746773]
-position = Vector2(-0.06, 341)
-scale = Vector2(1.8, 1.8)
-shape = SubResource("RectangleShape2D_d2bti")
-
 [node name="Spawn" type="Node2D" parent="CanvasLayer" unique_id=845264774]
 position = Vector2(-948.14825, 801.2346)
 script = ExtResource("15_ta5nu")
@@ -219,12 +208,204 @@ one_shot = true
 wait_time = 9.75
 one_shot = true
 
+[node name="lines" type="Node2D" parent="CanvasLayer" unique_id=727412645]
+
+[node name="line" parent="CanvasLayer/lines" unique_id=809087289 instance=ExtResource("12_x0ka3")]
+z_index = 4095
+position = Vector2(-995.06177, 812.34564)
+points = PackedVector2Array(-14.814743, 51.851807, 2086.42, 53.086426)
+width = 25.0
+
+[node name="highbox" type="Area2D" parent="CanvasLayer/lines/line" unique_id=1147085424 groups=["hit"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("13_0h7mo")
+
+[node name="hit" type="CollisionShape2D" parent="CanvasLayer/lines/line/highbox" unique_id=784746773]
+position = Vector2(1027.4744, 52.640015)
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_d2bti")
+
+[node name="line2" parent="CanvasLayer/lines" unique_id=2004063155 instance=ExtResource("12_x0ka3")]
+z_index = 4095
+position = Vector2(-995.06177, 812.34564)
+points = PackedVector2Array(-14.814743, 51.851807, 2086.42, 53.086426)
+width = 25.0
+
+[node name="highbox" type="Area2D" parent="CanvasLayer/lines/line2" unique_id=1619656107 groups=["hit"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("13_0h7mo")
+
+[node name="hit" type="CollisionShape2D" parent="CanvasLayer/lines/line2/highbox" unique_id=1703521854]
+position = Vector2(1027.4744, 52.640015)
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_d2bti")
+
+[node name="line3" parent="CanvasLayer/lines" unique_id=314135847 instance=ExtResource("12_x0ka3")]
+z_index = 4095
+position = Vector2(-995.06177, 812.34564)
+points = PackedVector2Array(-14.814743, 51.851807, 2086.42, 53.086426)
+width = 25.0
+
+[node name="highbox" type="Area2D" parent="CanvasLayer/lines/line3" unique_id=28566705 groups=["hit"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("13_0h7mo")
+
+[node name="hit" type="CollisionShape2D" parent="CanvasLayer/lines/line3/highbox" unique_id=1412051264]
+position = Vector2(1027.4744, 52.640015)
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_d2bti")
+
+[node name="line4" parent="CanvasLayer/lines" unique_id=2135431982 instance=ExtResource("12_x0ka3")]
+z_index = 4095
+position = Vector2(-995.06177, 812.34564)
+points = PackedVector2Array(-14.814743, 51.851807, 2086.42, 53.086426)
+width = 25.0
+
+[node name="highbox" type="Area2D" parent="CanvasLayer/lines/line4" unique_id=2114631940 groups=["hit"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("13_0h7mo")
+
+[node name="hit" type="CollisionShape2D" parent="CanvasLayer/lines/line4/highbox" unique_id=1858952243]
+position = Vector2(1027.4744, 52.640015)
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_d2bti")
+
+[node name="line5" parent="CanvasLayer/lines" unique_id=393364457 instance=ExtResource("12_x0ka3")]
+z_index = 4095
+position = Vector2(-995.06177, 812.34564)
+points = PackedVector2Array(-14.814743, 51.851807, 2086.42, 53.086426)
+width = 25.0
+
+[node name="highbox" type="Area2D" parent="CanvasLayer/lines/line5" unique_id=1255048776 groups=["hit"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("13_0h7mo")
+
+[node name="hit" type="CollisionShape2D" parent="CanvasLayer/lines/line5/highbox" unique_id=199757904]
+position = Vector2(1027.4744, 52.640015)
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_d2bti")
+
+[node name="line6" parent="CanvasLayer/lines" unique_id=634897866 instance=ExtResource("12_x0ka3")]
+z_index = 4095
+position = Vector2(-995.06177, 812.34564)
+points = PackedVector2Array(-14.814743, 51.851807, 2086.42, 53.086426)
+width = 25.0
+
+[node name="highbox" type="Area2D" parent="CanvasLayer/lines/line6" unique_id=1246214563 groups=["hit"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("13_0h7mo")
+
+[node name="hit" type="CollisionShape2D" parent="CanvasLayer/lines/line6/highbox" unique_id=160404572]
+position = Vector2(1027.4744, 52.640015)
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_d2bti")
+
+[node name="line7" parent="CanvasLayer/lines" unique_id=1793533366 instance=ExtResource("12_x0ka3")]
+z_index = 4095
+position = Vector2(-995.06177, 812.34564)
+points = PackedVector2Array(-14.814743, 51.851807, 2086.42, 53.086426)
+width = 25.0
+
+[node name="highbox" type="Area2D" parent="CanvasLayer/lines/line7" unique_id=606238697 groups=["hit"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("13_0h7mo")
+
+[node name="hit" type="CollisionShape2D" parent="CanvasLayer/lines/line7/highbox" unique_id=875044743]
+position = Vector2(1027.4744, 52.640015)
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_d2bti")
+
+[node name="line8" parent="CanvasLayer/lines" unique_id=1717684015 instance=ExtResource("12_x0ka3")]
+z_index = 4095
+position = Vector2(-995.06177, 812.34564)
+points = PackedVector2Array(-14.814743, 51.851807, 2086.42, 53.086426)
+width = 25.0
+
+[node name="highbox" type="Area2D" parent="CanvasLayer/lines/line8" unique_id=1670754796 groups=["hit"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("13_0h7mo")
+
+[node name="hit" type="CollisionShape2D" parent="CanvasLayer/lines/line8/highbox" unique_id=677591521]
+position = Vector2(1027.4744, 52.640015)
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_d2bti")
+
+[node name="line9" parent="CanvasLayer/lines" unique_id=389761881 instance=ExtResource("12_x0ka3")]
+z_index = 4095
+position = Vector2(-995.06177, 812.34564)
+points = PackedVector2Array(-14.814743, 51.851807, 2086.42, 53.086426)
+width = 25.0
+
+[node name="highbox" type="Area2D" parent="CanvasLayer/lines/line9" unique_id=1928554798 groups=["hit"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("13_0h7mo")
+
+[node name="hit" type="CollisionShape2D" parent="CanvasLayer/lines/line9/highbox" unique_id=1543767099]
+position = Vector2(1027.4744, 52.640015)
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_d2bti")
+
+[node name="line10" parent="CanvasLayer/lines" unique_id=101310086 instance=ExtResource("12_x0ka3")]
+z_index = 4095
+position = Vector2(-995.06177, 812.34564)
+points = PackedVector2Array(-14.814743, 51.851807, 2086.42, 53.086426)
+width = 25.0
+
+[node name="highbox" type="Area2D" parent="CanvasLayer/lines/line10" unique_id=1803515895 groups=["hit"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("13_0h7mo")
+
+[node name="hit" type="CollisionShape2D" parent="CanvasLayer/lines/line10/highbox" unique_id=1599027514]
+position = Vector2(1027.4744, 52.640015)
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("RectangleShape2D_d2bti")
+
 [node name="noregrets" type="AudioStreamPlayer2D" parent="." unique_id=1896134949]
 stream = ExtResource("16_ta5nu")
 volume_db = 6.0
 
 [node name="cypher mmmm" parent="." unique_id=260419271 instance=ExtResource("17_x63s8")]
 position = Vector2(578, 321)
+
+[node name="static" type="StaticBody2D" parent="." unique_id=1261375834]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="static" unique_id=1862563112]
+position = Vector2(580, 653)
+shape = SubResource("RectangleShape2D_x63s8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="static" unique_id=1941589259]
+position = Vector2(571.5, -5)
+shape = SubResource("RectangleShape2D_x63s8")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="static" unique_id=1750403699]
+position = Vector2(-5, 472)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_x63s8")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="static" unique_id=965356080]
+position = Vector2(1157, 410)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_x63s8")
 
 [connection signal="area_entered" from="CanvasLayer/mouse/hurtbox" to="CanvasLayer/mouse" method="_on_hurtbox_area_entered"]
 [connection signal="timeout" from="CanvasLayer/mouse/Timer" to="." method="_on_timer_timeout"]

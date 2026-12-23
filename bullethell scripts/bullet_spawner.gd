@@ -5,7 +5,7 @@ const bullet_scene = preload("res://bullethell scripts/bullet.tscn")
 @onready var rotater = $rotatatatata
 var getthere = false
 
-var rotate_speed = 30
+var rotate_speed = 70
 var shoot_timer_wait_time = 0.1
 var spawn_point_count = 10
 var radius = 25
@@ -47,4 +47,4 @@ func _on_getout_timeout() -> void:
 func _on_change_timeout() -> void:
 	radius -= 10
 	spawn_point_count += 6
-	rotate_speed += 10
+	rotate_speed += 20

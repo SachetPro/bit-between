@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cqqxqvrpnkpxb"]
+
+[ext_resource type="Texture2D" uid="uid://d1ra3us3bi3s6" path="res://Sprites/ui/square.png" id="1_w2hx7"]
+[ext_resource type="Script" uid="uid://dmqswo3bdmijf" path="res://scripts/bloodig.gd" id="2_fh1ui"]
+
+[node name="BLOOD" type="CPUParticles2D" unique_id=1943023849]
+amount = 10
+texture = ExtResource("1_w2hx7")
+lifetime = 0.6
+preprocess = 0.1
+explosiveness = 0.85
+randomness = 0.66
+lifetime_randomness = 1.0
+fixed_fps = 21
+spread = 55.28
+gravity = Vector2(0, 40)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_min = 0.01
+scale_amount_max = 0.01
+color = Color(0.9981697, 0.8578309, 0.8430524, 0.3137255)
+hue_variation_min = -0.59
+hue_variation_max = 1.0
+script = ExtResource("2_fh1ui")
+
+[node name="v1 kill meeeeee" type="Timer" parent="." unique_id=1562884429]
+wait_time = 0.61
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="v1 kill meeeeee" to="." method="_on_v_1_kill_meeeeee_timeout"]

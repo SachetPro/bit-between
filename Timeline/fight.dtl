@@ -1,10 +1,63 @@
 [signal arg="fight_s"]
 leave --All--
 [style name="fight_style"]
-Kexin\: Figure out what you should do
-Kexin comes closer to you
-[timed_choice time_limit="0.66" default_choice="1"]
+Kexin\: If you win me...
+Kexin\: ...you'll get access to outside
+Kexin\: Fight is about reflexes
+Kexin\: So, I'm waiting, {player_info.name}!
+[timed_choice time_limit="0.66" default_choice="4.0"]
+- Kick
+	Kexin\: 9413
+	set {k_hp} -= {int(0.3*{player_info.pw})}
+	set {player_info.rp} += 5.0
+	Kexin\: Now let's begin the real game
+- Kiss
+	Kexin\: ...
+	Kexin\: 7414
+	set {player_info.hp} -= 20.0
+	set {player_info.rp} -= 20.0
+- Wait
+	Kexin\: 250...
+	set {player_info.rp} -= 3.0
+	set {player_info.pw} += 2.0
+	Kexin\: Now let's begin the real game
+- Bite
+	Kexin\: 167!
+	set {k_hp} -= {int(0.1*{player_info.pw})}
+	set {player_info.hp} -= 2.0
+	Kexin\: Now let's begin the real game
+[wait time="0.65" hide_text="false"]
+jump check
+
+label check
+if {k_hp} <= 160:
+	jump pull
+else:
+	set {k_rand} = range(1,10).pick_random()
+	if {k_rand} == 1.0:
+		jump taser
+	elif {k_rand} == 2.0:
+		jump aims
+	elif {k_rand} == 3.0:
+		jump ready
+	elif {k_rand} == 4.0:
+		jump catch
+	elif {k_rand} == 5.0:
+		jump fixes
+	elif {k_rand} == 6.0:
+		jump stares
+	elif {k_rand} == 7.0:
+		jump pins
+	elif {k_rand} == 8.0:
+		jump punch
+	elif {k_rand} == 9.0:
+		jump notready
+	elif {k_rand} == 10.0:
+		jump notfirst
+
 label notfirst
+Kexin comes closer to you
+[timed_choice time_limit="0.66" default_choice="1.0"]
 - Wait
 	Kexin didn't mind that
 	set {player_info.rp} += 3.0
@@ -29,44 +82,17 @@ label notfirst
 		You did poprigunchik on it
 		Kexin is ahuel
 		set {k_hp} -= {int(0.6*{player_info.pw})}
-		jump check
 	- Screen
 		You hit it on the screen, ouchies…
 		set {k_hp} -= {int(0.5*{player_info.pw})}
-		jump check
 	- Side
 		HIYYAAAAA!
 		set {k_hp} -= {int(0.4*{player_info.pw})}
 		set {player_info.rp} += 8.0
-		jump check
 	- Legs
 		Kexin didn't fall down, but still got damage
 		set {k_hp} -= {int(0.1*{player_info.pw})}
-		jump check
-
-label check
-if {k_hp} <= 160:
-	jump pull
-else:
-	set {k_rand} = range(1,9).pick_random()
-	if {k_rand} == 1.0:
-		jump taser
-	elif {k_rand} == 2.0:
-		jump aims
-	elif {k_rand} == 3.0:
-		jump ready
-	elif {k_rand} == 4.0:
-		jump catch
-	elif {k_rand} == 5.0:
-		jump fixes
-	elif {k_rand} == 6.0:
-		jump stares
-	elif {k_rand} == 7.0:
-		jump pins
-	elif {k_rand} == 8.0:
-		jump punch
-	elif {k_rand} == 9.0:
-		jump punch
+	jump check
 
 label ready
 Kexin is ready to not not not not parry your attack!
@@ -87,21 +113,28 @@ Kexin is ready to not not not not parry your attack!
 	set {player_info.hp} -= 10.0
 jump check
 
+label notready
+Kexin is ready to not not not parry your attack!
+[timed_choice time_limit="0.66" default_choice="3.0"]
+- Bite
+	Kexin will bite you back
+	set {player_info.hp} -= 10.0
+- Wait
+	Nice! You knew Kexin would not parry you!
+	set {player_info.rp} += 5.0
+	set {player_info.pw} += 1.0
+- Strike
+	Is Kexin blind or something?
+	set {k_hp} -= {int(0.3*{player_info.pw})}
+- Attack
+	Kexin didn't parry you
+	That's all
+	set {k_hp} -= {int(0.3*{player_info.pw})}
+jump check
+
 label catch
 Kexin caught you with own wires!
-[timed_choice time_limit="0.66" default_choice="4.0"]
-- Tear off
-	It released you
-	...after giving you a lovely low blow
-	set {player_info.hp} -= 12.0
-	jump check
-- Bite
-	Kexin immediately let you go as if afraid of something
-	set {k_hp} -= {int(0.3*{player_info.pw})}
-	jump check
-- Struggle
-	You're tired as hell
-	set {player_info.pw} -= 3.0
+[timed_choice time_limit="0.66" default_choice="1.0"]
 - Wait
 	You stared at each others...
 	...
@@ -110,6 +143,16 @@ Kexin caught you with own wires!
 	AW C'MON SOMEONE DO SOMETHING!
 	Kexin got bored and let you go
 	set {player_info.pw} += 1.0
+- Bite
+	Kexin immediately let you go as if afraid of something
+	set {k_hp} -= {int(0.3*{player_info.pw})}
+- Struggle
+	You're tired as hell
+	set {player_info.pw} -= 3.0
+- Tear off
+	It released you
+	...after giving you a lovely low blow
+	set {player_info.hp} -= 12.0
 jump check
 
 label aims
@@ -141,15 +184,15 @@ Kexin fixes own tie!
 	set {player_info.hp} -= 15.0
 - Wink
 	Oooo, flirty, ain't we?
-	set {player_info.hp} += 6.0
-- Bite
-	You bit its tie for some reason
-	set {k_hp} -= {int(0.1*{player_info.pw})}
+	set {player_info.hp} += 2.0
+	set {player_info.pw} += 3.0
 - Wait
 	Kexin's now lookin' good!
 	set {player_info.hp} += 2.0
 	set {player_info.rp} += 3.0
-	set {player_info.pw} += 3.0
+- Bite
+	You bit its tie for some reason
+	set {k_hp} -= {int(0.1*{player_info.pw})}
 jump check
 
 label stares
@@ -195,42 +238,38 @@ Kexin pins you down!
 	jump check
 - Hit
 	You smacked that thing as a true badass!
-	set {k_hp} -= {int(0.2*{player_info.pw})}
-	jump check
+	No, you didn't
+	set {player_info.hp} -= 10.0
 - Bite
 	Kexin uppercut you with knee
 	set {player_info.hp} -= 20.0
-	jump check
 - Wait
 	Hm... what a pictersque view...
 	And Kexin made a gift to you!
 	A bouquet of whacking!
 	set {player_info.hp} -= 15.0
-	jump check
+jump check
 
 label punch
 Kexin is about to smack you...
-[timed_choice time_limit="0.66" default_choice="3.0"]
+[timed_choice time_limit="0.66" default_choice="4.0"]
 - Parry
 	Kexin's impressed
-	set {player_info.rp} += 10.0
+	set {player_info.rp} += 13.0
 	set {k_hp} -= {int(0.5*{player_info.pw})}
-	jump check
 - Bite
 	It didn't help you from getting the impact
 	set {player_info.hp} -= 6.0
 	set {player_info.pw} -= 2.0
-	jump check
 - Wait
 	You waited... for what?...
 	set {player_info.hp} -= 5.0
 	set {player_info.pw} -= 1.0
-	jump check
 - Dodge
 	You dodged at the last second
 	Kexin likes you
 	set {player_info.rp} -= 9.0
-	jump check
+jump check
 
 label taser
 Kexin lunged forward, preparing a taser
@@ -239,21 +278,18 @@ Kexin lunged forward, preparing a taser
 	I thought you had at least some survival insticts...
 	set {player_info.hp} -= 10.0
 	set {player_info.pw} -= 2.0
-	jump check
 - Run
 	Nice, but Kexin caught you with own wires
 	set {player_info.hp} -= 10.0
 	set {player_info.pw} -= 2.0
-	jump check
 - Dodge
 	You stepped aside, and somehow, it worked
 	set {player_info.rp} += 3.0
-	jump check
 - Bite
 	Electrify my heart-art-art-art-art-art-oh-ooh-ooh
 	set {player_info.hp} -= 20.0
 	set {player_info.pw} -= 5.0
-	jump check
+jump check
 
 label pull
 Kexin is unnervingly focused on you
@@ -300,6 +336,12 @@ Kexin is unnervingly focused on you
 	The electric power inside you tore your organs
 	Slowly...
 - Pass
-	You decided to beat the scrap out of it!
-	You
+	Nah, it doesn't look hot at all
+	This scrap is worthless
+	Pass
+	...
+	...
+	...
+	Huh--
+	set {player_info.hp} -= 40.0
 jump check

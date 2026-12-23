@@ -1,6 +1,7 @@
 extends Sprite2D
 @onready var hitbox = $"../line/highbox"
 var vulnerable := true
+var blood = preload("res://scenes/bloodig.tscn")
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
