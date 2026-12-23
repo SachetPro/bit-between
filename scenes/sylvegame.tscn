@@ -123,6 +123,7 @@ offset_right = 836.0
 offset_bottom = 63.0
 
 [node name="barcontain" type="ColorRect" parent="brawser/face" unique_id=1386921538]
+clip_contents = true
 layout_mode = 0
 offset_left = 19.0
 offset_top = 19.0
@@ -310,9 +311,7 @@ offset_bottom = 31.0
 [connection signal="pressed" from="brawser/hundun/tabs/i love v2" to="brawser" method="_on_i_love_v_2_pressed"]
 [connection signal="pressed" from="brawser/hundun/tabs/plus" to="brawser" method="_on_plus_pressed"]
 [connection signal="button_down" from="brawser/hundun/tabs/MarginContainer/v1" to="brawser" method="_on_v_1_button_down"]
-[connection signal="button_down" from="brawser/hundun/tabs/MarginContainer/v1" to="brawser/hundun" method="_on_v_1_button_down"]
 [connection signal="button_up" from="brawser/hundun/tabs/MarginContainer/v1" to="brawser" method="_on_v_1_button_up"]
-[connection signal="button_up" from="brawser/hundun/tabs/MarginContainer/v1" to="brawser/hundun" method="_on_v_1_button_up"]
 [connection signal="timeout" from="Timer" to="." method="_on_enemy_defeat"]
 [connection signal="text_submitted" from="popup/LineEdit" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="popup/exit" to="." method="_on_exit_pressed"]

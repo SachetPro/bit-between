@@ -47,18 +47,16 @@ func _process(delta: float) -> void:
 	henbamount.text = "莨菪： %d" % henb
 
 func update_chart():
-	var x_pos = henbane.position.x + (points.size() * 10)
-	var y_pos = henbane.position.y + (-current_value * 5) + (henbane.size.y / 2.5)  
+	var x_pos = points.size() * 10
+	var y_pos = (-current_value * 5) + (bar_container.size.y / 2.5)
 
 	points.append(Vector2(x_pos, y_pos))
 	
-	# Shift all points to the left if the line reaches the right edge of the ColorRect
-	if points.size() > 1 && points[-1].x > henbane.position.x + henbane.size.x:
+	if points.size() > 1 && points[-1].x > bar_container.size.x:
 		for i in range(points.size()):
-			points[i].x -= 10  # Shift points to the left
+			points[i].x -= 10
 		
-		# Remove points that have moved off the left edge of the ColorRect
-		while points.size() > 0 && points[0].x < henbane.position.x:
+		while points.size() > 0 && points[0].x < 0:
 			points.pop_front()
 			if line_segments.size() > 0:
 				line_segments[0].queue_free()
@@ -82,7 +80,7 @@ func update_chart():
 		else:
 			segment.default_color = Color.ORANGE_RED  # Falling (red)
 		
-		add_child(segment)
+		bar_container.add_child(segment)
 		line_segments.append(segment)
 	
 	# Update the bar chart
